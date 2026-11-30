@@ -736,8 +736,17 @@
     <div class="top-left-controls">
       <div id="teacherPresetWrapper" class="teacher-only">
         <label id="lblPresetSet" style="font-size: 12px; color: #fef08a; margin-right: 4px;">📂 내 문항 세트:</label>
-        <select class="preset-history-select" id="historySelect" onchange="_0xEngine.loadHist()">
-          <option value="default">[샘플본] 언어별 기본 7문항</option>
+        <select class="preset-history-select" id="historySelect" onchange="_0xEngine.loadSet()">
+          <option value="lock_0">🔒 [원작자 고정 1번] 자기소개·인사·숫자 (수정불가)</option>
+          <option value="lock_1">🔒 [원작자 고정 2번] 감사·사과·감정표현 (수정불가)</option>
+          <option value="lock_2">🔒 [원작자 고정 3번] 칭찬·시간·사랑·초대 (수정불가)</option>
+          <option value="lock_3">🔒 [원작자 고정 4번] 능력·취향·장래희망·날씨 (수정불가)</option>
+          <option value="lock_4">🔒 [원작자 고정 5번] 컨디션·길찾기·쇼핑·음식 (수정불가)</option>
+          <option value="user_5">✏️ [내 수업 6번 슬롯] 사용자 편집 가능</option>
+          <option value="user_6">✏️ [내 수업 7번 슬롯] 사용자 편집 가능</option>
+          <option value="user_7">✏️ [내 수업 8번 슬롯] 사용자 편집 가능</option>
+          <option value="user_8">✏️ [내 수업 9번 슬롯] 사용자 편집 가능</option>
+          <option value="user_9">✏️ [내 수업 10번 슬롯] 사용자 편집 가능</option>
         </select>
       </div>
       <!-- 다문화 학생 및 외국인 학습자를 위한 화면(UI) 언어 전환기 -->
@@ -854,7 +863,10 @@
 
   <!-- 교사용 문항 편집 및 세트 내보내기/불러오기 패널 -->
   <div class="editor-panel teacher-only" id="editorPanel">
-    <h3 id="editorTitle">✏️ 내 맞춤 문항 직접 편집 (외국어 샘플본 초기화 / 내 문항 독립 저장)</h3>
+    <h3 id="editorTitle">✏️ 맞춤 문항 편집 (1~5번 세트는 원작자 잠금 / 타 사용자는 6~10번 세트만 편집 가능)</h3>
+    <div id="lockNoticeBox" style="background:rgba(239,68,68,0.25); border:1px solid #f87171; color:#fecaca; padding:8px 12px; border-radius:8px; font-size:12px; margin-bottom:10px; font-weight:bold;">
+      🔒 현재 1~5번 세트는 원작자(신윤기 수석) 고정 예문입니다. 수정하시려면 상단 [내 문항 세트]에서 <strong>6번~10번 슬롯</strong>을 선택해 주세요!
+    </div>
     <div class="editor-preset-actions">
       <button type="button" class="btn-tool" style="background:#64748b;" onclick="_0xEngine.resetToSample()">🔄 외국어 기본 샘플본으로 되돌리기</button>
       <button type="button" class="btn-tool copy" onclick="_0xEngine.exportPreset()">📤 내 7문항 세트 코드 복사</button>
@@ -1687,102 +1699,12 @@
   // =========================================================================
   // [외국어 샘플본(기본 세트)] - 수정 불가 고정 샘플본
   // =========================================================================
-  const _0xPresetsByLang = {
-    "zh-CN": [
-      { text: "高考必中！高考必中！", sub: "Gāokǎo bì zhòng! Gāokǎo bì zhòng! (中: 4성 zhòng)", kr: "대입 시험 반드시 적중(합격)한다! 합격 대박!" },
-      { text: "梦想成真！梦想成真！", sub: "Mèngxiǎng chéng zhēn! Mèngxiǎng chéng zhēn!", kr: "꿈은 이루어진다! 소원 성취!" },
-      { text: "旗开得胜！旗开得胜！", sub: "Qíkāi déshèng! Qíkāi déshèng! (得: 2성 dé)", kr: "첫 판부터 승리한다! 첫 단추를 멋지게 꿰자!" },
-      { text: "考的全对，蒙的全对，加油！", sub: "Kǎo de quánduì, mēng de quánduì, jiāyóu!", kr: "푼 건 다 맞고, 찍은 것도 다 맞는다, 파이팅!" },
-      { text: "一切顺利，祝你成功，马到成功！", sub: "Yíqiè shùnlì, zhù nǐ chénggōng, mǎdàochénggōng!", kr: "모든 일이 순조롭길, 성공을 기원해, 일사천리로 성공하자!" },
-      { text: "一路绿灯，金榜题名！", sub: "Yílù lǜdēng, jīnbǎng tímíng!", kr: "가는 길마다 청신호! 합격자 명단에 이름을 올리자!" },
-      { text: "六七八，录取吧！", sub: "Liù-qī-bā, lùqǔ ba!", kr: "678(류-치-바 / 합격해라!), 합격하자!" }
-    ],
-    "ko-KR": [
-      { text: "안녕하세요 만나서 반갑습니다", sub: "[Pronunciation] annyeonghaseyo mannaseo bangapseumnida", kr: "Hello, nice to meet you! / 你好，很高兴认识你！" },
-      { text: "대단히 감사합니다", sub: "[Pronunciation] daedanhi gamsahamnida", kr: "Thank you very much! / 非常感谢！" },
-      { text: "좋은 아침입니다", sub: "[Pronunciation] joeun achimimnida", kr: "Good morning! / 早上好！" },
-      { text: "당신은 할 수 있습니다", sub: "[Pronunciation] dangsineun hal su isseumnida", kr: "You can do it! / 你一定可以的！" },
-      { text: "힘내세요 파이팅", sub: "[Pronunciation] himnaeseyo paiting", kr: "Cheer up, fighting! / 加油！" },
-      { text: "꿈은 반드시 이루어집니다", sub: "[Pronunciation] kkumeun bandeusi irueojimnida", kr: "Dreams will surely come true! / 梦想必定成真！" },
-      { text: "오늘도 행복한 하루 보내세요", sub: "[Pronunciation] oneuldo haengbokan haru bonaeseyo", kr: "Have a happy day today! / 祝你今天也度过幸福的一天！" }
-    ],
-    "en-US": [
-      { text: "Good morning everyone!", sub: "", kr: "여러분 좋은 아침입니다!" },
-      { text: "You can do it!", sub: "", kr: "당신은 해낼 수 있습니다!" },
-      { text: "Dreams come true!", sub: "", kr: "꿈은 이루어진다!" },
-      { text: "Never give up!", sub: "", kr: "결코 포기하지 마세요!" },
-      { text: "Believe in yourself!", sub: "", kr: "자기 자신을 믿으세요!" },
-      { text: "Wish you the best!", sub: "", kr: "최고의 행운이 함께하길 기원합니다!" },
-      { text: "Practice makes perfect!", sub: "", kr: "연습이 완벽을 만듭니다!" }
-    ],
-    "ja-JP": [
-      { text: "おはようございます", sub: "[한국어 유사발음] 오하요 고자이마스", kr: "좋은 아침입니다 (안녕하세요)" },
-      { text: "ありがとうございます", sub: "[한국어 유사발음] 아리가토 고자이마스", kr: "대단히 감사합니다" },
-      { text: "がんばってください", sub: "[한국어 유사발음] 간밧테 구다사이", kr: "힘내세요! 파이팅!" },
-      { text: "かならず ごうかくします", sub: "[한국어 유사발음] 카나라즈 고카쿠시마스", kr: "반드시 합격합니다!" },
-      { text: "ゆめは かないます", sub: "[한국어 유사발음] 유메와 카나이마스", kr: "꿈은 이루어집니다!" },
-      { text: "だいじょうぶです", sub: "[한국어 유사발음] 다이죠부데스", kr: "괜찮습니다! 잘 될 거예요!" },
-      { text: "おうえんしています", sub: "[한국어 유사발음] 오엔시테 이마스", kr: "늘 응원하고 있습니다!" }
-    ],
-    "ar-SA": [
-      { text: "صباح الخير", sub: "[한국어 유사발음] 사바흐 알카이르", kr: "좋은 아침입니다" },
-      { text: "مرحبا", sub: "[한국어 유사발음] 마르하반", kr: "안녕하세요 / 환영합니다" },
-      { text: "شكرا جزيلا", sub: "[한국어 유사발음] 슈크란 자질란", kr: "대단히 감사합니다" },
-      { text: "بالتوفيق", sub: "[한국어 유사발음] 빗타우피크", kr: "행운과 성공을 빕니다!" },
-      { text: "إن شاء الله", sub: "[한국어 유사발음] 인 샤아 알라 (인샬라)", kr: "신의 뜻대로 반드시 이루어질 것입니다!" },
-      { text: "أنت تستطيع", sub: "[한국어 유사발음] 안타 타스타티우", kr: "당신은 할 수 있습니다!" },
-      { text: "كل شيء سيكون بخير", sub: "[한국어 유사발음] 쿨루 샤이인 사야쿠누 비카이르", kr: "모든 일이 다 잘 될 것입니다!" }
-    ],
-    "fr-FR": [
-      { text: "Bonjour à tous", sub: "[한국어 유사발음] 봉주르 아 투스", kr: "여러분 안녕하세요!" },
-      { text: "Merci beaucoup", sub: "[한국어 유사발음] 메르시 보쿠", kr: "대단히 감사합니다!" },
-      { text: "Bonne chance", sub: "[한국어 유사발음] 본 샹스", kr: "행운을 빕니다!" },
-      { text: "Bon courage", sub: "[한국어 유사발음] 봉 쿠라주", kr: "힘내세요! 용기를 내세요!" },
-      { text: "Tu vas réussir", sub: "[한국어 유사발음] 튀 바 레위시르", kr: "너는 반드시 성공(합격)할 거야!" },
-      { text: "Tout ira bien", sub: "[한국어 유사발음] 투 이라 비앙", kr: "모든 것이 다 잘 될 거야!" },
-      { text: "Crois en toi", sub: "[한국어 유사발음] 크루아 앙 투아", kr: "너 자신을 믿어라!" }
-    ],
-    "de-DE": [
-      { text: "Guten Morgen", sub: "[한국어 유사발음] 구텐 모르겐", kr: "좋은 아침입니다!" },
-      { text: "Vielen Dank", sub: "[한국어 유사발음] 필렌 당크", kr: "대단히 감사합니다!" },
-      { text: "Viel Erfolg", sub: "[한국어 유사발음] 필 에어폴크", kr: "큰 성공(합격)을 기원합니다!" },
-      { text: "Du schaffst das", sub: "[한국어 유사발음] 두 샤프스트 다스", kr: "너는 그것을 해낼 수 있어!" },
-      { text: "Alles wird gut", sub: "[한국어 유사발음] 알레스 비르트 구트", kr: "모든 것이 다 잘 될 거야!" },
-      { text: "Gib niemals auf", sub: "[한국어 유사발음] 기프 니말스 아우프", kr: "결코 포기하지 마라!" },
-      { text: "Ich glaube an dich", sub: "[한국어 유사발음] 이히 글라우베 안 디히", kr: "나는 너를 믿는다!" }
-    ],
-    "es-ES": [
-      { text: "Buenos días", sub: "[한국어 유사발음] 부에노스 디아스", kr: "좋은 아침입니다! 안녕하세요!" },
-      { text: "Muchas gracias", sub: "[한국어 유사발음] 무차스 그라시아스", kr: "대단히 감사합니다!" },
-      { text: "Mucha suerte", sub: "[한국어 유사발음] 무차 수에르테", kr: "행운이 가득하길 빕니다!" },
-      { text: "Tú puedes lograrlo", sub: "[한국어 유사발음] 투 푸에데스 로그라를로", kr: "너는 그것을 해낼 수 있어!" },
-      { text: "Ánimo", sub: "[한국어 유사발음] 아니모", kr: "힘내라! 파이팅!" },
-      { text: "Todo saldrá bien", sub: "[한국어 유사발음] 토도 살드라 비엔", kr: "모든 일이 다 잘 풀릴 거야!" },
-      { text: "Nunca te rindas", sub: "[한국어 유사발음] 눈카 테 린다스", kr: "절대 포기하지 마라!" }
-    ],
-    "ru-RU": [
-      { text: "Доброе утро", sub: "[한국어 유사발음] 도브로예 우트로", kr: "좋은 아침입니다!" },
-      { text: "Спасибо большое", sub: "[한국어 유사발음] 스파시바 발쇼예", kr: "대단히 감사합니다!" },
-      { text: "Удачи тебе", sub: "[한국어 유사발음] 우다치 뗴볘", kr: "너에게 행운을 빈다!" },
-      { text: "Всё будет хорошо", sub: "[한국어 유사발음] 프쇼 부뎨트 하라쇼", kr: "모든 것이 다 잘 될 거야!" },
-      { text: "Ты сможешь", sub: "[한국어 유사발음] 띄 스모줴쉬", kr: "너는 해낼 수 있어!" },
-      { text: "Молодец", sub: "[한국어 유사발음] 말라뎨츠", kr: "정말 잘했어! 최고야!" },
-      { text: "Верь в себя", sub: "[한국어 유사발음] 볘르 브 세뱌", kr: "너 자신을 믿어라!" }
-    ],
-    "vi-VN": [
-      { text: "Xin chào", sub: "[한국어 유사발음] 신 짜오", kr: "안녕하세요!" },
-      { text: "Cảm ơn bạn", sub: "[한국어 유사발음] 깜 언 반", kr: "감사합니다!" },
-      { text: "Cố lên nhé", sub: "[한국어 유사발음] 꼬 렌 녜", kr: "힘내세요! 파이팅!" },
-      { text: "Chúc may mắn", sub: "[한국어 유사발음] 쭉 마이 만", kr: "행운을 빕니다!" },
-      { text: "Chúc thành công", sub: "[한국어 유사발음] 쭉 타인 꽁", kr: "성공(합격)을 기원합니다!" },
-      { text: "Bạn sẽ làm được", sub: "[한국어 유사발음] 반 세 람 드억", kr: "당신은 해낼 수 있을 거예요!" },
-      { text: "Xin chào buổi sáng", sub: "[한국어 유사발음] 신 짜오 부어이 상", kr: "좋은 아침입니다!" }
-    ]
-  };
+  const _0xLockedSetsByLang = {"zh-CN": [[{"text": "我叫000。", "sub": "Wǒ jiào 000.", "kr": "제 이름은 000입니다."}, {"text": "你叫什么名字？", "sub": "Nǐ jiào shénme míngzi?", "kr": "이름이 뭐예요?"}, {"text": "你的电话号码是多少？", "sub": "Nǐ de diànhuà hàomǎ shì duōshao?", "kr": "전화번호가 뭐예요?"}, {"text": "你今年多大了？", "sub": "Nǐ jīnnián duō dà le?", "kr": "올해 몇 살이에요?"}, {"text": "一、二、三、四、五、六、七、八、九、十", "sub": "Yī, èr, sān, sì, wǔ, liù, qī, bā, jiǔ, shí", "kr": "숫자 1~10 (일, 이, 삼, 사, 오, 육, 칠, 팔, 구, 십)"}, {"text": "圣诞快乐！", "sub": "Shèngdàn kuàilè!", "kr": "메리 크리스마스!"}, {"text": "早上好，再见！", "sub": "Zǎoshang hǎo, zàijiàn!", "kr": "굿모닝, 잘 가!"}], [{"text": "谢谢。不客气。", "sub": "Xièxie. Bú kèqi.", "kr": "고마워요. 천만에요."}, {"text": "对不起。没关系。", "sub": "Duìbuqǐ. Méi guānxi.", "kr": "미안해요. 괜찮아요."}, {"text": "太开心了！", "sub": "Tài kāixīn le!", "kr": "신난다!"}, {"text": "很有意思。", "sub": "Hěn yǒu yìsi.", "kr": "재미있다."}, {"text": "我想你。", "sub": "Wǒ xiǎng nǐ.", "kr": "보고 싶다."}, {"text": "你真帅！", "sub": "Nǐ zhēn shuài!", "kr": "당신 참 멋집니다."}, {"text": "很容易，很难。", "sub": "Hěn róngyì, hěn nán.", "kr": "쉬워요, 어려워요."}], [{"text": "真棒！太厉害了！", "sub": "Zhēn bàng! Tài lìhai le!", "kr": "정말 대단하다!"}, {"text": "现在几点了？", "sub": "Xiànzài jǐ diǎn le?", "kr": "지금 몇 시예요?"}, {"text": "七点四十五分。", "sub": "Qī diǎn sìshíwǔ fēn.", "kr": "7시 45분입니다."}, {"text": "真的吗？", "sub": "Zhēn de ma?", "kr": "정말이니?"}, {"text": "这里的风景真美。", "sub": "Zhèlǐ de fēngjǐng zhēn měi.", "kr": "이곳 풍경이 멋집니다."}, {"text": "我爱你。", "sub": "Wǒ ài nǐ.", "kr": "당신을 사랑합니다."}, {"text": "有机会请来韩国玩。", "sub": "Yǒu jīhuì qǐng lái Hánguó wán.", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "我会游泳。", "sub": "Wǒ huì yóuyǒng.", "kr": "나는 수영을 할 수 있어요."}, {"text": "你喜欢什么？", "sub": "Nǐ xǐhuan shénme?", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "你将来想做什么？", "sub": "Nǐ jiānglái xiǎng zuò shénme?", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "我想当警察。", "sub": "Wǒ xiǎng dāng jǐngchá.", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "你更喜欢哪一个？", "sub": "Nǐ gèng xǐhuan nǎ yí gè?", "kr": "어느 것이 더 좋아요?"}, {"text": "这是送给你的礼物。", "sub": "Zhè shì sòng gěi nǐ de lǐwù.", "kr": "당신에게 줄 선물이에요."}, {"text": "今天天气真好。", "sub": "Jīntiān tiānqì zhēn hǎo.", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "你身体怎么样？", "sub": "Nǐ shēntǐ zěnmeyàng?", "kr": "컨디션 어때요?"}, {"text": "我有点儿不舒服。", "sub": "Wǒ yǒudiǎnr bù shūfu.", "kr": "몸이 좀 아파요."}, {"text": "洗手间在哪里？", "sub": "Xǐshǒujiān zài nǎlǐ?", "kr": "화장실이 어디예요?"}, {"text": "请一直往前走。", "sub": "Qǐng yìzhí wǎng qián zǒu.", "kr": "앞으로 쭉 가세요."}, {"text": "这个多少钱？", "sub": "Zhège duōshao qián?", "kr": "이것은 얼마입니까?"}, {"text": "请便宜一点儿。", "sub": "Qǐng piányi yìdiǎnr.", "kr": "깎아 주세요."}, {"text": "真好吃！", "sub": "Zhēn hǎochī!", "kr": "맛있어요!"}]], "ko-KR": [[{"text": "제 이름은 000입니다.", "sub": "[Pronunciation] je ireumeun 000-imnida", "kr": "My name is 000. / 我叫000。"}, {"text": "이름이 뭐예요?", "sub": "[Pronunciation] ireumi mwoyeyo?", "kr": "What is your name? / 你叫什么名字？"}, {"text": "전화번호가 뭐예요?", "sub": "[Pronunciation] jeonhwabeonhoga mwoyeyo?", "kr": "What is your phone number? / 你的电话号码是多少？"}, {"text": "올해 몇 살이에요?", "sub": "[Pronunciation] olhae myeot sarieyo?", "kr": "How old are you this year? / 你今年多大了？"}, {"text": "일, 이, 삼, 사, 오, 육, 칠, 팔, 구, 십", "sub": "[Pronunciation] il, i, sam, sa, o, yuk, chil, pal, gu, sip", "kr": "Numbers 1~10 / 数字 1~10"}, {"text": "메리 크리스마스!", "sub": "[Pronunciation] meri keuriseumaseu!", "kr": "Merry Christmas! / 圣诞快乐！"}, {"text": "굿모닝, 잘 가!", "sub": "[Pronunciation] gunmoning, jal ga!", "kr": "Good morning, goodbye! / 早上好，再见！"}], [{"text": "고마워요. 천만에요.", "sub": "[Pronunciation] gomawoyo. cheonmaneyo.", "kr": "Thank you. You're welcome. / 谢谢。不客气。"}, {"text": "미안해요. 괜찮아요.", "sub": "[Pronunciation] mianhaeyo. gwaenchanayo.", "kr": "I'm sorry. It's okay. / 对不起。没关系。"}, {"text": "신난다!", "sub": "[Pronunciation] sinnanda!", "kr": "I'm excited! / 太开心了！"}, {"text": "재미있다.", "sub": "[Pronunciation] jaemiitda.", "kr": "It's fun / interesting. / 很有意思。"}, {"text": "보고 싶다.", "sub": "[Pronunciation] bogo sipda.", "kr": "I miss you. / 我想你。"}, {"text": "당신 참 멋집니다.", "sub": "[Pronunciation] dangsin cham meotjimnida.", "kr": "You are really cool. / 你真帅！"}, {"text": "쉬워요, 어려워요.", "sub": "[Pronunciation] swiwoyo, eoryeowoyo.", "kr": "It's easy, it's difficult. / 很容易，很难。"}], [{"text": "정말 대단하다!", "sub": "[Pronunciation] jeongmal daedanhada!", "kr": "That's really amazing! / 真棒！太厉害了！"}, {"text": "지금 몇 시예요?", "sub": "[Pronunciation] jigeum myeot siyeyo?", "kr": "What time is it now? / 现在几点了？"}, {"text": "7시 45분입니다.", "sub": "[Pronunciation] ilgopsi sasibobunimnida.", "kr": "It is 7:45. / 七点四十五分。"}, {"text": "정말이니?", "sub": "[Pronunciation] jeongmarini?", "kr": "Really? / 真的吗？"}, {"text": "이곳 풍경이 멋집니다.", "sub": "[Pronunciation] igot punggyeongi meotjimnida.", "kr": "The scenery here is wonderful. / 这里的风景真美。"}, {"text": "당신을 사랑합니다.", "sub": "[Pronunciation] dangsineul saranghamnida.", "kr": "I love you. / 我爱你。"}, {"text": "기회 되면 한국에 놀러 오세요.", "sub": "[Pronunciation] gihoe doemyeon hanguge nolleo oseyo.", "kr": "Please visit Korea when you get a chance. / 有机会请来韩国玩。"}], [{"text": "나는 수영을 할 수 있어요.", "sub": "[Pronunciation] naneun suyeongeul hal su isseoyo.", "kr": "I can swim. / 我会游泳。"}, {"text": "당신은 무엇을 좋아하나요?", "sub": "[Pronunciation] dangsineun mueoseul joahanayo?", "kr": "What do you like? / 你喜欢什么？"}, {"text": "당신의 장래 희망은 무엇인가요?", "sub": "[Pronunciation] dangsinui jangnae huimangeun mueosingayo?", "kr": "What is your future dream? / 你将来想做什么？"}, {"text": "저는 경찰관이 되고 싶어요.", "sub": "[Pronunciation] jeoneun gyeongchalgwani doego sipeoyo.", "kr": "I want to become a police officer. / 我想当警察。"}, {"text": "어느 것이 더 좋아요?", "sub": "[Pronunciation] eoneu geosi deo joayo?", "kr": "Which one is better? / 你更喜欢哪一个？"}, {"text": "당신에게 줄 선물이에요.", "sub": "[Pronunciation] dangsinege jul seonmurieyo.", "kr": "It's a gift for you. / 这是送给你的礼物。"}, {"text": "오늘 날씨가 참 좋아요.", "sub": "[Pronunciation] oneul nalssiga cham joayo.", "kr": "The weather is really nice today. / 今天天气真好。"}], [{"text": "컨디션 어때요?", "sub": "[Pronunciation] keondisyeon eottaeyo?", "kr": "How are you feeling? / 你身体怎么样？"}, {"text": "몸이 좀 아파요.", "sub": "[Pronunciation] momi jom apayo.", "kr": "I feel a little sick. / 我有点儿不舒服。"}, {"text": "화장실이 어디예요?", "sub": "[Pronunciation] hwajangsiri eodiyeyo?", "kr": "Where is the restroom? / 洗手间在哪里？"}, {"text": "앞으로 쭉 가세요.", "sub": "[Pronunciation] apeuro jjuk gaseyo.", "kr": "Go straight ahead. / 请一直往前走。"}, {"text": "이것은 얼마입니까?", "sub": "[Pronunciation] igeoseun eolmaimnikka?", "kr": "How much is this? / 这个多少钱？"}, {"text": "깎아 주세요.", "sub": "[Pronunciation] kkakka juseyo.", "kr": "Please give me a discount. / 请便宜一点儿。"}, {"text": "맛있어요!", "sub": "[Pronunciation] masisseoyo!", "kr": "It's delicious! / 真好吃！"}]], "en-US": [[{"text": "My name is 000.", "sub": "", "kr": "제 이름은 000입니다."}, {"text": "What is your name?", "sub": "", "kr": "이름이 뭐예요?"}, {"text": "What is your phone number?", "sub": "", "kr": "전화번호가 뭐예요?"}, {"text": "How old are you this year?", "sub": "", "kr": "올해 몇 살이에요?"}, {"text": "One, two, three, four, five, six, seven, eight, nine, ten", "sub": "", "kr": "숫자 1~10 (일~십)"}, {"text": "Merry Christmas!", "sub": "", "kr": "메리 크리스마스!"}, {"text": "Good morning, goodbye!", "sub": "", "kr": "굿모닝, 잘 가!"}], [{"text": "Thank you. You're welcome.", "sub": "", "kr": "고마워요. 천만에요."}, {"text": "I'm sorry. It's okay.", "sub": "", "kr": "미안해요. 괜찮아요."}, {"text": "I'm so excited!", "sub": "", "kr": "신난다!"}, {"text": "It's interesting.", "sub": "", "kr": "재미있다."}, {"text": "I miss you.", "sub": "", "kr": "보고 싶다."}, {"text": "You look really great.", "sub": "", "kr": "당신 참 멋집니다."}, {"text": "It's easy, it's difficult.", "sub": "", "kr": "쉬워요, 어려워요."}], [{"text": "That's really amazing!", "sub": "", "kr": "정말 대단하다!"}, {"text": "What time is it now?", "sub": "", "kr": "지금 몇 시예요?"}, {"text": "It is seven forty-five.", "sub": "", "kr": "7시 45분입니다."}, {"text": "Are you serious? Really?", "sub": "", "kr": "정말이니?"}, {"text": "The scenery here is wonderful.", "sub": "", "kr": "이곳 풍경이 멋집니다."}, {"text": "I love you.", "sub": "", "kr": "당신을 사랑합니다."}, {"text": "Please visit Korea when you have a chance.", "sub": "", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "I can swim.", "sub": "", "kr": "나는 수영을 할 수 있어요."}, {"text": "What do you like?", "sub": "", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "What is your dream for the future?", "sub": "", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "I want to become a police officer.", "sub": "", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "Which one do you like better?", "sub": "", "kr": "어느 것이 더 좋아요?"}, {"text": "This is a gift for you.", "sub": "", "kr": "당신에게 줄 선물이에요."}, {"text": "The weather is really nice today.", "sub": "", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "How are you feeling?", "sub": "", "kr": "컨디션 어때요?"}, {"text": "I feel a little sick.", "sub": "", "kr": "몸이 좀 아파요."}, {"text": "Where is the restroom?", "sub": "", "kr": "화장실이 어디예요?"}, {"text": "Go straight ahead.", "sub": "", "kr": "앞으로 쭉 가세요."}, {"text": "How much is this?", "sub": "", "kr": "이것은 얼마입니까?"}, {"text": "Please give me a discount.", "sub": "", "kr": "깎아 주세요."}, {"text": "It is delicious!", "sub": "", "kr": "맛있어요!"}]], "ja-JP": [[{"text": "私の名前は000です。", "sub": "[한국어 유사발음] 와타시노 나마에와 000데스", "kr": "제 이름은 000입니다."}, {"text": "お名前は何ですか？", "sub": "[한국어 유사발음] 오나마에와 난데스카", "kr": "이름이 뭐예요?"}, {"text": "電話番号は何番ですか？", "sub": "[한국어 유사발음] 덴와방고와 난반데스카", "kr": "전화번호가 뭐예요?"}, {"text": "今年何歳ですか？", "sub": "[한국어 유사발음] 코토시 난사이데스카", "kr": "올해 몇 살이에요?"}, {"text": "いち、に、さん、し、ご、ろく、なな、はち、きゅう、じゅう", "sub": "[한국어 유사발음] 이치, 니, 산, 시, 고, 로쿠, 나나, 하치, 큐, 쥬", "kr": "숫자 1~10"}, {"text": "メリークリスマス！", "sub": "[한국어 유사발음] 메리 쿠리스마스", "kr": "메리 크리스마스!"}, {"text": "おはよう、またね！", "sub": "[한국어 유사발음] 오하요, 마타네", "kr": "굿모닝, 잘 가!"}], [{"text": "ありがとう。どういたしまして。", "sub": "[한국어 유사발음] 아리가토. 도이타시마시테", "kr": "고마워요. 천만에요."}, {"text": "ごめんなさい。大丈夫です。", "sub": "[한국어 유사발음] 고멘나사이. 다이죠부데스", "kr": "미안해요. 괜찮아요."}, {"text": "わくわくする！", "sub": "[한국어 유사발음] 와쿠와쿠스루", "kr": "신난다!"}, {"text": "おもしろいです。", "sub": "[한국어 유사발음] 오모시로이데스", "kr": "재미있다."}, {"text": "会いたいです。", "sub": "[한국어 유사발음] 아이타이데스", "kr": "보고 싶다."}, {"text": "本当に素敵ですね。", "sub": "[한국어 유사발음] 혼토니 스테키데스네", "kr": "당신 참 멋집니다."}, {"text": "簡単です、難しいです。", "sub": "[한국어 유사발음] 칸탄데스, 무즈카시이데스", "kr": "쉬워요, 어려워요."}], [{"text": "本当にすごい！", "sub": "[한국어 유사발음] 혼토니 스고이", "kr": "정말 대단하다!"}, {"text": "今何時ですか？", "sub": "[한국어 유사발음] 이마 난지데스카", "kr": "지금 몇 시예요?"}, {"text": "7時45分です。", "sub": "[한국어 유사발음] 시치지 욘쥬고훈데스", "kr": "7시 45분입니다."}, {"text": "本当なの？", "sub": "[한국어 유사발음] 혼토나노", "kr": "정말이니?"}, {"text": "ここの景色は素晴らしいです。", "sub": "[한국어 유사발음] 코코노 케시키와 스바라시이데스", "kr": "이곳 풍경이 멋집니다."}, {"text": "愛しています。", "sub": "[한국어 유사발음] 아이시테 이마스", "kr": "당신을 사랑합니다."}, {"text": "機会があれば韓国に遊びに来てください。", "sub": "[한국어 유사발음] 키카이가 아레바 칸코쿠니 아소비니 키테 구다사이", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "私は泳ぐことができます。", "sub": "[한국어 유사발음] 와타시와 오요구 코토가 데키마스", "kr": "나는 수영을 할 수 있어요."}, {"text": "あなたは何が好きですか？", "sub": "[한국어 유사발음] 아나타와 나니가 스키데스카", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "将来の夢は何ですか？", "sub": "[한국어 유사발음] 쇼라이노 유메와 난데스카", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "私は警察官になりたいです。", "sub": "[한국어 유사발음] 와타시와 케이사츠칸니 나리타이데스", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "どちらがもっと好きですか？", "sub": "[한국어 유사발음] 도치라가 못토 스키데스카", "kr": "어느 것이 더 좋아요?"}, {"text": "あなたにあげるプレゼントです。", "sub": "[한국어 유사발음] 아나타니 아게루 푸레젠토데스", "kr": "당신에게 줄 선물이에요."}, {"text": "今日は天気がとてもいいですね。", "sub": "[한국어 유사발음] 쿄와 텐키가 토테모 이이데스네", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "体調はどうですか？", "sub": "[한국어 유사발음] 타이쵸와 도데스카", "kr": "컨디션 어때요?"}, {"text": "ちょっと具合が悪いです。", "sub": "[한국어 유사발음] 촛토 구아이가 와루이데스", "kr": "몸이 좀 아파요."}, {"text": "トイレはどこですか？", "sub": "[한국어 유사발음] 토이레와 도코데스카", "kr": "화장실이 어디예요?"}, {"text": "まっすぐ行ってください。", "sub": "[한국어 유사발음] 맛스구 잇테 구다사이", "kr": "앞으로 쭉 가세요."}, {"text": "これはいくらですか？", "sub": "[한국어 유사발음] 코레와 이쿠라데스카", "kr": "이것은 얼마입니까?"}, {"text": "まけてください。", "sub": "[한국어 유사발음] 마케테 구다사이", "kr": "깎아 주세요."}, {"text": "おいしいです！", "sub": "[한국어 유사발음] 오이시이데스", "kr": "맛있어요!"}]], "ar-SA": [[{"text": "اسمي 000.", "sub": "[한국어 유사발음] 이스미 000", "kr": "제 이름은 000입니다."}, {"text": "ما اسمك؟", "sub": "[한국어 유사발음] 마 이스무카", "kr": "이름이 뭐예요?"}, {"text": "ما هو رقم هاتفك؟", "sub": "[한국어 유사발음] 마 후와 라크무 하티피카", "kr": "전화번호가 뭐예요?"}, {"text": "كم عمرك هذه السنة؟", "sub": "[한국어 유사발음] 캄 우무루카 하디히 앗사나", "kr": "올해 몇 살이에요?"}, {"text": "واحد، اثنان، ثلاثة، أربعة، خمسة، ستة، سبعة، ثمانية، تسعة، عشرة", "sub": "[한국어 유사발음] 와히드, 이스난, 살라사, 아르바아, 캄사, 싯타, 사브아, 사마니야, 티스아, 아샤라", "kr": "숫자 1~10"}, {"text": "عيد ميلاد مجيد!", "sub": "[한국어 유사발음] 이드 밀라드 마지드", "kr": "메리 크리스마스!"}, {"text": "صباح الخير، مع السلامة!", "sub": "[한국어 유사발음] 사바흐 알카이르, 마앗살라마", "kr": "굿모닝, 잘 가!"}], [{"text": "شكراً. عفواً.", "sub": "[한국어 유사발음] 슈크란. 아푸완", "kr": "고마워요. 천만에요."}, {"text": "آسف. لا بأس.", "sub": "[한국어 유사발음] 아시프. 라 바으스", "kr": "미안해요. 괜찮아요."}, {"text": "أنا متحمس جداً!", "sub": "[한국어 유사발음] 아나 무타함미스 짓단", "kr": "신난다!"}, {"text": "إنه ممتع.", "sub": "[한국어 유사발음] 인나후 뭄티으", "kr": "재미있다."}, {"text": "أشتاق إليك.", "sub": "[한국어 유사발음] 아쉬타쿠 일라이카", "kr": "보고 싶다."}, {"text": "أنت رائع حقاً.", "sub": "[한국어 유사발음] 안타 라이운 하깐", "kr": "당신 참 멋집니다."}, {"text": "إنه سهل، إنه صعب.", "sub": "[한국어 유사발음] 인나후 사흘, 인나후 사으브", "kr": "쉬워요, 어려워요."}], [{"text": "هذا مذهل حقاً!", "sub": "[한국어 유사발음] 하다 무드힐룬 하깐", "kr": "정말 대단하다!"}, {"text": "كم الساعة الآن؟", "sub": "[한국어 유사발음] 캄 앗사아투 알안", "kr": "지금 몇 시예요?"}, {"text": "الساعة السابعة وخمس وأربعون دقيقة.", "sub": "[한국어 유사발음] 앗사아투 앗사비아 와 캄순 와 아르바우나 다키카", "kr": "7시 45분입니다."}, {"text": "هل هذا صحيح؟", "sub": "[한국어 유사발음] 할 하다 사히흐", "kr": "정말이니?"}, {"text": "المنظر هنا رائع.", "sub": "[한국어 유사발음] 알만자루 후나 라이으", "kr": "이곳 풍경이 멋집니다."}, {"text": "أنا أحبك.", "sub": "[한국어 유사발음] 아나 우힙부카", "kr": "당신을 사랑합니다."}, {"text": "يرجى زيارة كوريا عندما تتاح الفرصة.", "sub": "[한국어 유사발음] 유르자 지야라투 쿠리야 인다마 투타후 알푸르사", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "أستطيع السباحة.", "sub": "[한국어 유사발음] 아스타티우 앗시바하", "kr": "나는 수영을 할 수 있어요."}, {"text": "ماذا تحب؟", "sub": "[한국어 유사발음] 마다 투힙부", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "ما هو حلمك في المستقبل؟", "sub": "[한국어 유사발음] 마 후와 훌무카 피 알무스타크발", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "أريد أن أصبح شرطياً.", "sub": "[한국어 유사발음] 우리두 안 우스비하 슈르티얀", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "أيهما تفضل أكثر؟", "sub": "[한국어 유사발음] 아이유후마 투파딜루 악사르", "kr": "어느 것이 더 좋아요?"}, {"text": "هذه هدية لك.", "sub": "[한국어 유사발음] 하디히 하디야툰 라카", "kr": "당신에게 줄 선물이에요."}, {"text": "الطقس جميل جداً اليوم.", "sub": "[한국어 유사발음] 앗타크수 자밀룬 짓단 알야움", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "كيف تشعر اليوم؟", "sub": "[한국어 유사발음] 카이파 타슈우루 알야움", "kr": "컨디션 어때요?"}, {"text": "أشعر ببعض التعب.", "sub": "[한국어 유사발음] 아쉬우루 비바으디 앗타아브", "kr": "몸이 좀 아파요."}, {"text": "أين دورة المياه؟", "sub": "[한국어 유사발음] 아이나 다우라투 알미야흐", "kr": "화장실이 어디예요?"}, {"text": "اذهب مباشرة إلى الأمام.", "sub": "[한국어 유사발음] 이드합 무바샤라탄 일라 알아맘", "kr": "앞으로 쭉 가세요."}, {"text": "بكم هذا؟", "sub": "[한국어 유사발음] 비캄 하다", "kr": "이것은 얼마입니까?"}, {"text": "من فضلك خفض السعر.", "sub": "[한국어 유사발음] 민 파들리카 카피드 앗시으르", "kr": "깎아 주세요."}, {"text": "إنه لذيذ!", "sub": "[한국어 유사발음] 인나후 라디드", "kr": "맛있어요!"}]], "fr-FR": [[{"text": "Je m'appelle 000.", "sub": "[한국어 유사발음] 즈 마펠 000", "kr": "제 이름은 000입니다."}, {"text": "Comment tu t'appelles ?", "sub": "[한국어 유사발음] 코망 튀 타펠", "kr": "이름이 뭐예요?"}, {"text": "Quel est ton numéro de téléphone ?", "sub": "[한국어 유사발음] 켈 에 통 뉘메로 드 텔레폰", "kr": "전화번호가 뭐예요?"}, {"text": "Quel âge as-tu cette année ?", "sub": "[한국어 유사발음] 켈 아주 아 튀 세트 아네", "kr": "올해 몇 살이에요?"}, {"text": "Un, deux, trois, quatre, cinq, six, sept, huit, neuf, dix", "sub": "[한국어 유사발음] 앙, 되, 트루아, 꺄트르, 생크, 시스, 세트, 위트, 뇌프, 디스", "kr": "숫자 1~10"}, {"text": "Joyeux Noël !", "sub": "[한국어 유사발음] 주아요 노엘", "kr": "메리 크리스마스!"}, {"text": "Bonjour, au revoir !", "sub": "[한국어 유사발음] 봉주르, 오 르부아르", "kr": "굿모닝, 잘 가!"}], [{"text": "Merci. De rien.", "sub": "[한국어 유사발음] 메르시. 드 리앙", "kr": "고마워요. 천만에요."}, {"text": "Je suis désolé. Ce n'est pas grave.", "sub": "[한국어 유사발음] 즈 쉬 데졸레. 스 네 파 그라브", "kr": "미안해요. 괜찮아요."}, {"text": "C'est génial !", "sub": "[한국어 유사발음] 세 제니알", "kr": "신난다!"}, {"text": "C'est amusant.", "sub": "[한국어 유사발음] 세 타뮈장", "kr": "재미있다."}, {"text": "Tu me manques.", "sub": "[한국어 유사발음] 튀 므 망크", "kr": "보고 싶다."}, {"text": "Tu es vraiment formidable.", "sub": "[한국어 유사발음] 튀 에 브레망 포르미다블", "kr": "당신 참 멋집니다."}, {"text": "C'est facile, c'est difficile.", "sub": "[한국어 유사발음] 세 파실, 세 디피실", "kr": "쉬워요, 어려워요."}], [{"text": "C'est vraiment incroyable !", "sub": "[한국어 유사발음] 세 브레망 앵크루아야블", "kr": "정말 대단하다!"}, {"text": "Quelle heure est-il maintenant ?", "sub": "[한국어 유사발음] 켈 외르 에 틸 맹트낭", "kr": "지금 몇 시예요?"}, {"text": "Il est sept heures quarante-cinq.", "sub": "[한국어 유사발음] 일 에 세트 외르 꺄랑트 생크", "kr": "7시 45분입니다."}, {"text": "Vraiment ?", "sub": "[한국어 유사발음] 브레망", "kr": "정말이니?"}, {"text": "Le paysage ici est magnifique.", "sub": "[한국어 유사발음] 르 페이자주 이시 에 마니피크", "kr": "이곳 풍경이 멋집니다."}, {"text": "Je t'aime.", "sub": "[한국어 유사발음] 즈 템", "kr": "당신을 사랑합니다."}, {"text": "Viens visiter la Corée quand tu auras l'occasion.", "sub": "[한국어 유사발음] 비앙 비지테 라 코레 캉 튀 오라 로까지옹", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "Je sais nager.", "sub": "[한국어 유사발음] 즈 세 나제", "kr": "나는 수영을 할 수 있어요."}, {"text": "Qu'est-ce que tu aimes ?", "sub": "[한국어 유사발음] 케스끄 튀 엠", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "Quel est ton rêve d'avenir ?", "sub": "[한국어 유사발음] 켈 에 통 레브 다브니르", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "Je veux devenir policier.", "sub": "[한국어 유사발음] 즈 뵈 드브니르 폴리시에", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "Lequel préfères-tu ?", "sub": "[한국어 유사발음] 르켈 프레페르 튀", "kr": "어느 것이 더 좋아요?"}, {"text": "C'est un cadeau pour toi.", "sub": "[한국어 유사발음] 세 텅 꺄도 푸르 투아", "kr": "당신에게 줄 선물이에요."}, {"text": "Il fait vraiment beau aujourd'hui.", "sub": "[한국어 유사발음] 일 페 브레망 보 오주르뒤", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "Comment te sens-tu ?", "sub": "[한국어 유사발음] 코망 트 상 튀", "kr": "컨디션 어때요?"}, {"text": "Je me sens un peu malade.", "sub": "[한국어 유사발음] 즈 므 상 쟁 푀 말라드", "kr": "몸이 좀 아파요."}, {"text": "Où sont les toilettes ?", "sub": "[한국어 유사발음] 우 송 레 투알레트", "kr": "화장실이 어디예요?"}, {"text": "Allez tout droit.", "sub": "[한국어 유사발음] 알레 투 드루아", "kr": "앞으로 쭉 가세요."}, {"text": "Combien ça coûte ?", "sub": "[한국어 유사발음] 콩비앙 사 쿠트", "kr": "이것은 얼마입니까?"}, {"text": "Faites-moi une réduction, s'il vous plaît.", "sub": "[한국어 유사발음] 페트 무아 윈 레뒥시옹 실 부 플레", "kr": "깎아 주세요."}, {"text": "C'est délicieux !", "sub": "[한국어 유사발음] 세 델리시외", "kr": "맛있어요!"}]], "de-DE": [[{"text": "Ich heiße 000.", "sub": "[한국어 유사발음] 이히 하이세 000", "kr": "제 이름은 000입니다."}, {"text": "Wie heißt du?", "sub": "[한국어 유사발음] 비 하이스트 두", "kr": "이름이 뭐예요?"}, {"text": "Wie ist deine Telefonnummer?", "sub": "[한국어 유사발음] 비 이스트 다이네 텔레폰누머", "kr": "전화번호가 뭐예요?"}, {"text": "Wie alt bist du dieses Jahr?", "sub": "[한국어 유사발음] 비 알트 비스트 두 디제스 야르", "kr": "올해 몇 살이에요?"}, {"text": "Eins, zwei, drei, vier, fünf, sechs, sieben, acht, neun, zehn", "sub": "[한국어 유사발음] 아인스, 츠바이, 드라이, 피어, 퓐프, 젝스, 지벤, 아흐트, 노인, 체인", "kr": "숫자 1~10"}, {"text": "Frohe Weihnachten!", "sub": "[한국어 유사발음] 프로에 바이나흐텐", "kr": "메리 크리스마스!"}, {"text": "Guten Morgen, tschüss!", "sub": "[한국어 유사발음] 구텐 모르겐, 츄스", "kr": "굿모닝, 잘 가!"}], [{"text": "Danke. Gern geschehen.", "sub": "[한국어 유사발음] 당케. 게른 게셰엔", "kr": "고마워요. 천만에요."}, {"text": "Es tut mir leid. Kein Problem.", "sub": "[한국어 유사발음] 에스 투트 미어 라이트. 카인 프로블렘", "kr": "미안해요. 괜찮아요."}, {"text": "Das ist aufregend!", "sub": "[한국어 유사발음] 다스 이스트 아우프레겐트", "kr": "신난다!"}, {"text": "Das macht Spaß.", "sub": "[한국어 유사발음] 다스 마흐트 슈파스", "kr": "재미있다."}, {"text": "Ich vermisse dich.", "sub": "[한국어 유사발음] 이히 페어미세 디히", "kr": "보고 싶다."}, {"text": "Du bist wirklich toll.", "sub": "[한국어 유사발음] 두 비스트 비르클리히 톨", "kr": "당신 참 멋집니다."}, {"text": "Es ist einfach, es ist schwer.", "sub": "[한국어 유사발음] 에스 이스트 아인파흐, 에스 이스트 슈베어", "kr": "쉬워요, 어려워요."}], [{"text": "Das ist wirklich großartig!", "sub": "[한국어 유사발음] 다스 이스트 비르클리히 그로스아르티히", "kr": "정말 대단하다!"}, {"text": "Wie spät ist es jetzt?", "sub": "[한국어 유사발음] 비 슈페트 이스트 에스 예츠트", "kr": "지금 몇 시예요?"}, {"text": "Es ist sieben Uhr fünfundvierzig.", "sub": "[한국어 유사발음] 에스 이스트 지벤 우어 퓐프운트피어치히", "kr": "7시 45분입니다."}, {"text": "Wirklich?", "sub": "[한국어 유사발음] 비르클리히", "kr": "정말이니?"}, {"text": "Die Landschaft hier ist wunderschön.", "sub": "[한국어 유사발음] 디 란트샤프트 히어 이스트 분더쇤", "kr": "이곳 풍경이 멋집니다."}, {"text": "Ich liebe dich.", "sub": "[한국어 유사발음] 이히 리베 디히", "kr": "당신을 사랑합니다."}, {"text": "Besuche bitte Korea, wenn du Gelegenheit hast.", "sub": "[한국어 유사발음] 베주헤 비테 코레아 벤 두 겔레겐하이트 하스트", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "Ich kann schwimmen.", "sub": "[한국어 유사발음] 이히 칸 슈비멘", "kr": "나는 수영을 할 수 있어요."}, {"text": "Was magst du?", "sub": "[한국어 유사발음] 바스 막스트 두", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "Was ist dein Berufswunsch?", "sub": "[한국어 유사발음] 바스 이스트 다인 베루프스분쉬", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "Ich möchte Polizist werden.", "sub": "[한국어 유사발음] 이히 뫼히테 폴리치스트 베어덴", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "Welches gefällt dir besser?", "sub": "[한국어 유사발음] 벨헤스 게펠트 디어 베서", "kr": "어느 것이 더 좋아요?"}, {"text": "Das ist ein Geschenk für dich.", "sub": "[한국어 유사발음] 다스 이스트 아인 게솅크 퓌어 디히", "kr": "당신에게 줄 선물이에요."}, {"text": "Das Wetter ist heute wirklich schön.", "sub": "[한국어 유사발음] 다스 베터 이스트 호이테 비르클리히 쇤", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "Wie fühlst du dich?", "sub": "[한국어 유사발음] 비 퓔스트 두 디히", "kr": "컨디션 어때요?"}, {"text": "Mir geht es nicht so gut.", "sub": "[한국어 유사발음] 미어 게트 에스 니히트 조 구트", "kr": "몸이 좀 아파요."}, {"text": "Wo ist die Toilette?", "sub": "[한국어 유사발음] 보 이스트 디 토알레테", "kr": "화장실이 어디예요?"}, {"text": "Gehen Sie bitte geradeaus.", "sub": "[한국어 유사발음] 게엔 지 비테 게라데아우스", "kr": "앞으로 쭉 가세요."}, {"text": "Wie viel kostet das?", "sub": "[한국어 유사발음] 비 필 코스테트 다스", "kr": "이것은 얼마입니까?"}, {"text": "Bitte geben Sie mir einen Rabatt.", "sub": "[한국어 유사발음] 비테 게벤 지 미어 아이넨 라바트", "kr": "깎아 주세요."}, {"text": "Es schmeckt lecker!", "sub": "[한국어 유사발음] 에스 슈멕트 레커", "kr": "맛있어요!"}]], "es-ES": [[{"text": "Me llamo 000.", "sub": "[한국어 유사발음] 메 야모 000", "kr": "제 이름은 000입니다."}, {"text": "¿Cómo te llamas?", "sub": "[한국어 유사발음] 코모 테 야마스", "kr": "이름이 뭐예요?"}, {"text": "¿Cuál es tu número de teléfono?", "sub": "[한국어 유사발음] 콸 에스 투 누메로 데 텔레포노", "kr": "전화번호가 뭐예요?"}, {"text": "¿Cuántos años tienes este año?", "sub": "[한국어 유사발음] 콴토스 아뇨스 티에네스 에스테 아뇨", "kr": "올해 몇 살이에요?"}, {"text": "Uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez", "sub": "[한국어 유사발음] 우노, 도스, 트레스, 콰트로, 싱코, 세이스, 시에테, 오초, 누에베, 디에스", "kr": "숫자 1~10"}, {"text": "¡Feliz Navidad!", "sub": "[한국어 유사발음] 펠리스 나비다드", "kr": "메리 크리스마스!"}, {"text": "Buenos días, ¡adiós!", "sub": "[한국어 유사발음] 부에노스 디아스, 아디오스", "kr": "굿모닝, 잘 가!"}], [{"text": "Gracias. De nada.", "sub": "[한국어 유사발음] 그라시아스. 데 나다", "kr": "고마워요. 천만에요."}, {"text": "Lo siento. Está bien.", "sub": "[한국어 유사발음] 로 시엔토. 에스타 비엔", "kr": "미안해요. 괜찮아요."}, {"text": "¡Qué emocionante!", "sub": "[한국어 유사발음] 케 에모시오난테", "kr": "신난다!"}, {"text": "Es divertido.", "sub": "[한국어 유사발음] 에스 디베르티도", "kr": "재미있다."}, {"text": "Te extraño.", "sub": "[한국어 유사발음] 테 엑스트라뇨", "kr": "보고 싶다."}, {"text": "Eres realmente genial.", "sub": "[한국어 유사발음] 에레스 레알멘테 헤니알", "kr": "당신 참 멋집니다."}, {"text": "Es fácil, es difícil.", "sub": "[한국어 유사발음] 에스 파실, 에스 디피실", "kr": "쉬워요, 어려워요."}], [{"text": "¡Es realmente increíble!", "sub": "[한국어 유사발음] 에스 레알멘테 잉크레이블레", "kr": "정말 대단하다!"}, {"text": "¿Qué hora es ahora?", "sub": "[한국어 유사발음] 케 오라 에스 아오라", "kr": "지금 몇 시예요?"}, {"text": "Son las siete y cuarenta y cinco.", "sub": "[한국어 유사발음] 손 라스 시에테 이 콰렌타 이 싱코", "kr": "7시 45분입니다."}, {"text": "¿De verdad?", "sub": "[한국어 유사발음] 데 베르다드", "kr": "정말이니?"}, {"text": "El paisaje aquí es hermoso.", "sub": "[한국어 유사발음] 엘 파이사헤 아키 에스 에르모소", "kr": "이곳 풍경이 멋집니다."}, {"text": "Te amo.", "sub": "[한국어 유사발음] 테 아모", "kr": "당신을 사랑합니다."}, {"text": "Ven a visitar Corea cuando tengas oportunidad.", "sub": "[한국어 유사발음] 벤 아 비시타르 코레아 콴도 텡가스 오포르투니다드", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "Sé nadar.", "sub": "[한국어 유사발음] 세 나다르", "kr": "나는 수영을 할 수 있어요."}, {"text": "¿Qué te gusta?", "sub": "[한국어 유사발음] 케 테 구스타", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "¿Cuál es tu sueño para el futuro?", "sub": "[한국어 유사발음] 콸 에스 투 수에뇨 파라 엘 푸투로", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "Quiero ser policía.", "sub": "[한국어 유사발음] 키에로 세르 폴리시아", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "¿Cuál te gusta más?", "sub": "[한국어 유사발음] 콸 테 구스타 마스", "kr": "어느 것이 더 좋아요?"}, {"text": "Es un regalo para ti.", "sub": "[한국어 유사발음] 에스 운 레갈로 파라 티", "kr": "당신에게 줄 선물이에요."}, {"text": "Hoy hace muy buen tiempo.", "sub": "[한국어 유사발음] 오이 아세 무이 부엔 티엠포", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "¿Cómo te sientes?", "sub": "[한국어 유사발음] 코모 테 시엔테스", "kr": "컨디션 어때요?"}, {"text": "Me siento un poco mal.", "sub": "[한국어 유사발음] 메 시엔토 운 포코 말", "kr": "몸이 좀 아파요."}, {"text": "¿Dónde está el baño?", "sub": "[한국어 유사발음] 돈데 에스타 엘 바뇨", "kr": "화장실이 어디예요?"}, {"text": "Siga todo recto.", "sub": "[한국어 유사발음] 시가 토도 렉토", "kr": "앞으로 쭉 가세요."}, {"text": "¿Cuánto cuesta esto?", "sub": "[한국어 유사발음] 콴토 쿠에스타 에스토", "kr": "이것은 얼마입니까?"}, {"text": "Por favor, hágame un descuento.", "sub": "[한국어 유사발음] 포르 파보르 아가메 운 데스쿠엔토", "kr": "깎아 주세요."}, {"text": "¡Está delicioso!", "sub": "[한국어 유사발음] 에스타 델리시오소", "kr": "맛있어요!"}]], "ru-RU": [[{"text": "Меня зовут 000.", "sub": "[한국어 유사발음] 미냐 자부트 000", "kr": "제 이름은 000입니다."}, {"text": "Как тебя зовут?", "sub": "[한국어 유사발음] 칵 찌뱌 자부트", "kr": "이름이 뭐예요?"}, {"text": "Какой у тебя номер телефона?", "sub": "[한국어 유사발음] 카코이 우 찌뱌 노메르 뗼레포나", "kr": "전화번호가 뭐예요?"}, {"text": "Сколько тебе лет в этом году?", "sub": "[한국어 유사발음] 스콜카 찌볘 례트 브 에탐 가두", "kr": "올해 몇 살이에요?"}, {"text": "Один, два, три, четыре, пять, шесть, семь, восемь, девять, десять", "sub": "[한국어 유사발음] 아딘, 드바, 트리, 치띄례, 뺘찌, 셰스찌, 셈, 보셈, 뎨뱌찌, 뎨샤찌", "kr": "숫자 1~10"}, {"text": "С Рождеством!", "sub": "[한국어 유사발음] 스 라쥐뎨스트봄", "kr": "메리 크리스마스!"}, {"text": "Доброе утро, пока!", "sub": "[한국어 유사발음] 도브로예 우트로, 파카", "kr": "굿모닝, 잘 가!"}], [{"text": "Спасибо. Пожалуйста.", "sub": "[한국어 유사발음] 스파시바. 파잘루이스타", "kr": "고마워요. 천만에요."}, {"text": "Извините. Ничего страшного.", "sub": "[한국어 유사발음] 이즈비니쩨. 니치보 스트라쉬나바", "kr": "미안해요. 괜찮아요."}, {"text": "Как здорово!", "sub": "[한국어 유사발음] 칵 즈도라바", "kr": "신난다!"}, {"text": "Это интересно.", "sub": "[한국어 유사발음] 에타 인쩨례스나", "kr": "재미있다."}, {"text": "Я скучаю по тебе.", "sub": "[한국어 유사발음] 야 스쿠차유 파 찌볘", "kr": "보고 싶다."}, {"text": "Ты действительно замечательный.", "sub": "[한국어 유사발음] 띄 뎨이스트비쩰나 자미차쩰늬", "kr": "당신 참 멋집니다."}, {"text": "Это легко, это трудно.", "sub": "[한국어 유사발음] 에타 레흐코, 에타 트루드나", "kr": "쉬워요, 어려워요."}], [{"text": "Это действительно потрясающе!", "sub": "[한국어 유사발음] 에타 뎨이스트비쩰나 파트랴사유셰", "kr": "정말 대단하다!"}, {"text": "Который сейчас час?", "sub": "[한국어 유사발음] 카또릐 시차스 차스", "kr": "지금 몇 시예요?"}, {"text": "Сейчас семь сорок пять.", "sub": "[한국어 유사발음] 시차스 셈 소락 뺘찌", "kr": "7시 45분입니다."}, {"text": "Правда?", "sub": "[한국어 유사발음] 프라브다", "kr": "정말이니?"}, {"text": "Здесь прекрасный пейзаж.", "sub": "[한국어 유사발음] 즈뎨스 프리크라스늬 페이자쉬", "kr": "이곳 풍경이 멋집니다."}, {"text": "Я тебя люблю.", "sub": "[한국어 유사발음] 야 찌뱌 류블류", "kr": "당신을 사랑합니다."}, {"text": "Приезжайте в Корею, когда будет возможность.", "sub": "[한국어 유사발음] 프리예자이쩨 브 카례유 카그다 부뎨트 바즈모쥐나스찌", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "Я умею плавать.", "sub": "[한국어 유사발음] 야 우몌유 플라바찌", "kr": "나는 수영을 할 수 있어요."}, {"text": "Что тебе нравится?", "sub": "[한국어 유사발음] 쉬또 찌볘 느라비짜", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "Кем ты хочешь стать в будущем?", "sub": "[한국어 유사발음] 켐 띄 호치쉬 스타찌 브 부두솀", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "Я хочу стать полицейским.", "sub": "[한국어 유사발음] 야 하추 스타찌 팔리쩨이스킴", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "Что тебе нравится больше?", "sub": "[한국어 유사발음] 쉬또 찌볘 느라비짜 볼셰", "kr": "어느 것이 더 좋아요?"}, {"text": "Это подарок для тебя.", "sub": "[한국어 유사발음] 에타 파다락 들랴 찌뱌", "kr": "당신에게 줄 선물이에요."}, {"text": "Сегодня очень хорошая погода.", "sub": "[한국어 유사발음] 시보드냐 오친 하로샤야 파고다", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "Как твоё самочувствие?", "sub": "[한국어 유사발음] 칵 트바요 사마추스트비예", "kr": "컨디션 어때요?"}, {"text": "Мне немного нездоровится.", "sub": "[한국어 유사발음] 므녜 님노가 니즈다로비짜", "kr": "몸이 좀 아파요."}, {"text": "Где находится туалет?", "sub": "[한국어 유사발음] 그뎨 나호디짜 투알례트", "kr": "화장실이 어디예요?"}, {"text": "Идите прямо вперёд.", "sub": "[한국어 유사발음] 이디쩨 프랴마 프뼤료트", "kr": "앞으로 쭉 가세요."}, {"text": "Сколько это стоит?", "sub": "[한국어 유사발음] 스콜카 에타 스토이트", "kr": "이것은 얼마입니까?"}, {"text": "Сделайте скидку, пожалуйста.", "sub": "[한국어 유사발음] 즈뎰라이쩨 스키트쿠 파잘루이스타", "kr": "깎아 주세요."}, {"text": "Очень вкусно!", "sub": "[한국어 유사발음] 오친 프쿠스나", "kr": "맛있어요!"}]], "vi-VN": [[{"text": "Tên tôi là 000.", "sub": "[한국어 유사발음] 뗀 또이 라 000", "kr": "제 이름은 000입니다."}, {"text": "Tên bạn là gì?", "sub": "[한국어 유사발음] 뗀 반 라 지", "kr": "이름이 뭐예요?"}, {"text": "Số điện thoại của bạn là gì?", "sub": "[한국어 유사발음] 소 디엔 토아이 꾸아 반 라 지", "kr": "전화번호가 뭐예요?"}, {"text": "Năm nay bạn bao nhiêu tuổi?", "sub": "[한국어 유사발음] 남 나이 반 바오 니에우 뚜어이", "kr": "올해 몇 살이에요?"}, {"text": "Một, hai, ba, bốn, năm, sáu, bảy, tám, chín, mười", "sub": "[한국어 유사발음] 못, 하이, 바, 본, 남, 사우, 바이, 땀, 찐, 므어이", "kr": "숫자 1~10"}, {"text": "Chúc mừng Giáng sinh!", "sub": "[한국어 유사발음] 쭉 므엉 장 신", "kr": "메리 크리스마스!"}, {"text": "Chào buổi sáng, tạm biệt!", "sub": "[한국어 유사발음] 짜오 부어이 상, 땀 비엣", "kr": "굿모닝, 잘 가!"}], [{"text": "Cảm ơn. Không có gì.", "sub": "[한국어 유사발음] 깜 언. 콩 꼬 지", "kr": "고마워요. 천만에요."}, {"text": "Xin lỗi. Không sao đâu.", "sub": "[한국어 유사발음] 신 로이. 콩 사오 더우", "kr": "미안해요. 괜찮아요."}, {"text": "Thật phấn khích!", "sub": "[한국어 유사발음] 탓 펀 킥", "kr": "신난다!"}, {"text": "Thật thú vị.", "sub": "[한국어 유사발음] 탓 투 비", "kr": "재미있다."}, {"text": "Tôi nhớ bạn.", "sub": "[한국어 유사발음] 또이 녀 반", "kr": "보고 싶다."}, {"text": "Bạn thật tuyệt vời.", "sub": "[한국어 유사발음] 반 탓 뚜엣 버이", "kr": "당신 참 멋집니다."}, {"text": "Dễ lắm, khó lắm.", "sub": "[한국어 유사발음] 제 람, 코 람", "kr": "쉬워요, 어려워요."}], [{"text": "Thật là tuyệt vời!", "sub": "[한국어 유사발음] 탓 라 뚜엣 버이", "kr": "정말 대단하다!"}, {"text": "Bây giờ là mấy giờ?", "sub": "[한국어 유사발음] 버이 저 라 머이 저", "kr": "지금 몇 시예요?"}, {"text": "Bây giờ là bảy giờ bốn mươi lăm phút.", "sub": "[한국어 유사발음] 버이 저 라 바이 저 본 므어이 람 풋", "kr": "7시 45분입니다."}, {"text": "Thật sao?", "sub": "[한국어 유사발음] 탓 사오", "kr": "정말이니?"}, {"text": "Phong cảnh ở đây thật đẹp.", "sub": "[한국어 유사발음] 퐁 까인 어 더이 탓 뎁", "kr": "이곳 풍경이 멋집니다."}, {"text": "Tôi yêu bạn.", "sub": "[한국어 유사발음] 또이 이에우 반", "kr": "당신을 사랑합니다."}, {"text": "Có dịp hãy đến Hàn Quốc chơi nhé.", "sub": "[한국어 유사발음] 꼬 집 하이 덴 한 꾸옥 쩌이 녜", "kr": "기회 되면 한국에 놀러 오세요."}], [{"text": "Tôi biết bơi.", "sub": "[한국어 유사발음] 또이 비엣 버이", "kr": "나는 수영을 할 수 있어요."}, {"text": "Bạn thích gì?", "sub": "[한국어 유사발음] 반 틱 지", "kr": "당신은 무엇을 좋아하나요?"}, {"text": "Ước mơ tương lai của bạn là gì?", "sub": "[한국어 유사발음] 으억 머 뜨엉 라이 꾸아 반 라 지", "kr": "당신의 장래 희망은 무엇인가요?"}, {"text": "Tôi muốn trở thành cảnh sát.", "sub": "[한국어 유사발음] 또이 무온 쩌 타인 까인 삿", "kr": "저는 경찰관이 되고 싶어요."}, {"text": "Bạn thích cái nào hơn?", "sub": "[한국어 유사발음] 반 틱 까이 나오 헌", "kr": "어느 것이 더 좋아요?"}, {"text": "Đây là món quà tặng bạn.", "sub": "[한국어 유사발음] 더이 라 몬 꾸아 땅 반", "kr": "당신에게 줄 선물이에요."}, {"text": "Hôm nay thời tiết thật đẹp.", "sub": "[한국어 유사발음] 홈 나이 터이 띠엣 탓 뎁", "kr": "오늘 날씨가 참 좋아요."}], [{"text": "Sức khỏe bạn thế nào?", "sub": "[한국어 유사발음] 슥 코에 반 테 나오", "kr": "컨디션 어때요?"}, {"text": "Tôi thấy hơi mệt.", "sub": "[한국어 유사발음] 또이 터이 허이 멧", "kr": "몸이 좀 아파요."}, {"text": "Nhà vệ sinh ở đâu?", "sub": "[한국어 유사발음] 냐 베 신 어 더우", "kr": "화장실이 어디예요?"}, {"text": "Hãy đi thẳng về phía trước.", "sub": "[한국어 유사발음] 하이 디 탕 베 피아 쯔억", "kr": "앞으로 쭉 가세요."}, {"text": "Cái này bao nhiêu tiền?", "sub": "[한국어 유사발음] 까이 나이 바오 니에우 띠엔", "kr": "이것은 얼마입니까?"}, {"text": "Xin hãy giảm giá cho tôi.", "sub": "[한국어 유사발음] 신 하이 잠 자 쪼 또이", "kr": "깎아 주세요."}, {"text": "Ngon quá!", "sub": "[한국어 유사발음] 응온 꾸아", "kr": "맛있어요!"}]]};
 
+  let _0xCurrentSetKey = 'lock_0'; // lock_0 ~ lock_4 (원작자 고정), user_5 ~ user_9 (타 사용자 편집 가능)
   let _0xLang = 'zh-CN';
   let _0xLastSourceLang = 'en';
-  let _0xList = JSON.parse(JSON.stringify(_0xPresetsByLang['zh-CN']));
+  let _0xList = JSON.parse(JSON.stringify(_0xLockedSetsByLang['zh-CN'][0]));
   let _0xMode = 'comm';
   let _0xQrUrl = "";
   let _0xScores = [0, 0, 0, 0, 0, 0, 0];
@@ -1806,25 +1728,76 @@
     _0xW.speechSynthesis.onvoiceschanged = () => { _0xW.speechSynthesis.getVoices(); };
   }
 
-  // 교사별 로컬 스토리지 독립 문항 저장/불러오기 (상호 간섭 원천 차단)
+  // 현재 선택된 세트가 원작자 잠금(1~5번)인지 판별 (원작자 인증 시에만 1~5번 수정 허용)
+  function _0xIsCurrentSetLockedForUser() {
+    if (_0xDevAuthorized) return false;
+    return _0xCurrentSetKey.startsWith('lock_');
+  }
+
+  function _0xGetDefaultSetList(langCode, setKey) {
+    const langSets = _0xLockedSetsByLang[langCode] || _0xLockedSetsByLang['zh-CN'];
+    if (setKey && setKey.startsWith('lock_')) {
+      const idx = parseInt(setKey.split('_')[1], 10) || 0;
+      return JSON.parse(JSON.stringify(langSets[idx] || langSets[0]));
+    }
+    // 6~10번 슬롯의 초기 빈/기본 양식
+    const slotNum = (parseInt((setKey || 'user_5').split('_')[1], 10) + 1);
+    return Array.from({ length: 7 }, (_, i) => ({
+      text: `${slotNum}번 세트 - ${i + 1}번 문장을 입력하세요`,
+      sub: "",
+      kr: "상단 번역창이나 문항 편집에서 입력 후 저장하세요."
+    }));
+  }
+
+  // 교사별 로컬 스토리지 독립 문항 저장/불러오기 (6~10번 슬롯 및 원작자 마스터 분리)
   function _0xSaveTeacherLocalDraft() {
     if (_0xIsStudentMode) return;
+    if (_0xIsCurrentSetLockedForUser()) return;
     try {
-      const store = JSON.parse(localStorage.getItem('teacher_isolated_sentences_v1') || '{}');
-      store[_0xLang] = _0xList;
-      localStorage.setItem('teacher_isolated_sentences_v1', JSON.stringify(store));
+      const store = JSON.parse(localStorage.getItem('teacher_isolated_slots_v2') || '{}');
+      const key = `${_0xLang}__${_0xCurrentSetKey}`;
+      store[key] = _0xList;
+      localStorage.setItem('teacher_isolated_slots_v2', JSON.stringify(store));
     } catch (e) {}
   }
 
-  function _0xLoadTeacherLocalDraft(langCode) {
+  function _0xLoadTeacherLocalDraft(langCode, setKey) {
     if (_0xIsStudentMode) return null;
+    if (!_0xDevAuthorized && setKey.startsWith('lock_')) return null;
     try {
-      const store = JSON.parse(localStorage.getItem('teacher_isolated_sentences_v1') || '{}');
-      if (Array.isArray(store[langCode]) && store[langCode].length === 7) {
-        return JSON.parse(JSON.stringify(store[langCode]));
+      const store = JSON.parse(localStorage.getItem('teacher_isolated_slots_v2') || '{}');
+      const key = `${langCode}__${setKey}`;
+      if (Array.isArray(store[key]) && store[key].length === 7) {
+        return JSON.parse(JSON.stringify(store[key]));
       }
     } catch (e) {}
     return null;
+  }
+
+  function _0xUpdateLockUIState() {
+    const locked = _0xIsCurrentSetLockedForUser();
+    const notice = _0xD.getElementById('lockNoticeBox');
+    const saveBtn = _0xD.getElementById('btnSaveSentences');
+    const transBtn = _0xD.getElementById('btnTranslate');
+    if (notice) {
+      notice.style.display = locked ? 'block' : 'none';
+    }
+    if (saveBtn) {
+      saveBtn.disabled = locked;
+      saveBtn.style.opacity = locked ? '0.45' : '1';
+      saveBtn.innerText = locked ? '🔒 1~5번 원작자 고정 세트 (6~10번 선택 후 편집 가능)' : '💾 내 문항 저장 (6~10번 독립 저장)';
+    }
+    if (transBtn) {
+      transBtn.title = locked ? '1~5번은 원작자 고정 세트이므로 입력 시 자동으로 6번 슬롯에 등록됩니다.' : '';
+    }
+    for (let i = 0; i < 7; i++) {
+      const tEl = _0xD.getElementById(`edit_target_${i}`);
+      const sEl = _0xD.getElementById(`edit_sub_${i}`);
+      const kEl = _0xD.getElementById(`edit_kr_${i}`);
+      if (tEl) tEl.readOnly = locked;
+      if (sEl) sEl.readOnly = locked;
+      if (kEl) kEl.readOnly = locked;
+    }
   }
 
   function _0xStopAllAudio() {
@@ -1933,16 +1906,23 @@
     const l = params.get('l');
     const q = params.get('q');
     const u = params.get('u');
+    const k = params.get('k');
 
     if (u && _0xUiI18n[u]) {
       _0xUiLang = u;
       _0xD.getElementById('uiLangSelect').value = u;
     }
-    if (l && _0xPresetsByLang[l]) {
+    if (k && (k.startsWith('lock_') || k.startsWith('user_'))) {
+      _0xCurrentSetKey = k;
+      const hSel = _0xD.getElementById('historySelect');
+      if (hSel) hSel.value = k;
+    }
+    if (l && _0xLockedSetsByLang[l]) {
       _0xLang = l;
       _0xD.getElementById('langSelect').value = _0xLang;
-      _0xList = JSON.parse(JSON.stringify(_0xPresetsByLang[_0xLang]));
     }
+    _0xList = _0xGetDefaultSetList(_0xLang, _0xCurrentSetKey);
+
     if (s) {
       _0xIsStudentMode = true;
       _0xIsPersonalMode = false;
@@ -1952,8 +1932,7 @@
       _0xD.getElementById('studentConnectedBadge').style.display = 'block';
       _0xUpdateSheetStatusUI();
     } else {
-      // 교사 화면 접속 시: 해당 언어에 선생님이 직접 만들어 저장한 문항이 있으면 독립 불러오기
-      const mySaved = _0xLoadTeacherLocalDraft(_0xLang);
+      const mySaved = _0xLoadTeacherLocalDraft(_0xLang, _0xCurrentSetKey);
       if (mySaved) _0xList = mySaved;
     }
 
@@ -1961,13 +1940,13 @@
       try {
         const parsed = JSON.parse(_0xDec(q));
         if (Array.isArray(parsed) && parsed.length > 0) {
-          const defList = _0xPresetsByLang[_0xLang] || _0xPresetsByLang['zh-CN'];
+          const allDefFlat = (_0xLockedSetsByLang[_0xLang] || _0xLockedSetsByLang['zh-CN']).flat();
           _0xList = parsed.map((item) => {
             if (typeof item === 'object' && item !== null && item.text) {
               return item;
             }
             const txt = String(item);
-            const matchedDef = defList.find(d => d.text === txt);
+            const matchedDef = allDefFlat.find(d => d.text === txt);
             if (matchedDef) return JSON.parse(JSON.stringify(matchedDef));
             const approx = (_0xLang === 'en-US' || _0xLang === 'zh-CN') ? "" : `[발음] ${_0xSentenceToKoreanApprox(txt, _0xLang)}`;
             return { text: txt, sub: approx, kr: "" };
@@ -2427,26 +2406,11 @@
 
   function _0xUpdHistUI() {
     const sel = _0xD.getElementById('historySelect');
-    sel.innerHTML = '<option value="default">[샘플본] 언어별 기본 7문항</option>';
-    try {
-      const h = JSON.parse(localStorage.getItem('speech_custom_preset_history') || '[]');
-      h.forEach((it, i) => {
-        const opt = _0xD.createElement('option');
-        opt.value = i;
-        opt.innerText = `[내 저장 ${i + 1}] ${it.name} (${it.time})`;
-        sel.appendChild(opt);
-      });
-    } catch (e) {}
+    if (sel) sel.value = _0xCurrentSetKey;
   }
 
   function _0xPushHist(name, list) {
-    try {
-      let h = JSON.parse(localStorage.getItem('speech_custom_preset_history') || '[]');
-      h.unshift({ name, time: new Date().toLocaleTimeString(), sentences: list });
-      if (h.length > 10) h = h.slice(0, 10);
-      localStorage.setItem('speech_custom_preset_history', JSON.stringify(h));
-      _0xUpdHistUI();
-    } catch (e) {}
+    _0xSaveTeacherLocalDraft();
   }
 
   // =========================================================================
@@ -2563,25 +2527,35 @@
     },
     chgLang: function() {
       _0xLang = _0xD.getElementById('langSelect').value;
-      // 해당 언어에 선생님이 직접 만들어 저장해둔 문항이 있으면 불러오고, 없으면 외국어 샘플본 표시
-      const mySaved = _0xLoadTeacherLocalDraft(_0xLang);
-      if (mySaved) {
-        _0xList = mySaved;
-      } else if (_0xPresetsByLang[_0xLang]) {
-        _0xList = JSON.parse(JSON.stringify(_0xPresetsByLang[_0xLang]));
-      }
+      const mySaved = _0xLoadTeacherLocalDraft(_0xLang, _0xCurrentSetKey);
+      _0xList = mySaved || _0xGetDefaultSetList(_0xLang, _0xCurrentSetKey);
       _0xScores = [0, 0, 0, 0, 0, 0, 0];
       _0xSpokenHistory = ["", "", "", "", "", "", ""];
       _0xDone = [false, false, false, false, false, false, false];
       _0xUpdBoard();
       _0xRenderCards();
       _0xBuildEd();
+      _0xUpdateLockUIState();
+    },
+    loadSet: function() {
+      _0xCurrentSetKey = _0xD.getElementById('historySelect').value;
+      const mySaved = _0xLoadTeacherLocalDraft(_0xLang, _0xCurrentSetKey);
+      _0xList = mySaved || _0xGetDefaultSetList(_0xLang, _0xCurrentSetKey);
+      _0xScores = [0, 0, 0, 0, 0, 0, 0];
+      _0xSpokenHistory = ["", "", "", "", "", "", ""];
+      _0xDone = [false, false, false, false, false, false, false];
+      _0xUpdBoard();
+      _0xRenderCards();
+      _0xBuildEd();
+      _0xUpdateLockUIState();
     },
     resetToSample: function() {
-      if (!confirm("현재 편집한 문항을 초기화하고 외국어 기본 샘플본으로 되돌리시겠습니까?")) return;
-      if (_0xPresetsByLang[_0xLang]) {
-        _0xList = JSON.parse(JSON.stringify(_0xPresetsByLang[_0xLang]));
+      if (_0xIsCurrentSetLockedForUser()) {
+        alert("🔒 1~5번 세트는 원작자 고정 세트이므로 수정·초기화할 수 없습니다.");
+        return;
       }
+      if (!confirm("현재 선택된 슬롯의 문항을 기본 양식으로 초기화하시겠습니까?")) return;
+      _0xList = _0xGetDefaultSetList(_0xLang, _0xCurrentSetKey);
       _0xSaveTeacherLocalDraft();
       _0xScores = [0, 0, 0, 0, 0, 0, 0];
       _0xSpokenHistory = ["", "", "", "", "", "", ""];
@@ -2589,7 +2563,8 @@
       _0xUpdBoard();
       _0xRenderCards();
       _0xBuildEd();
-      alert("✓ 외국어 기본 샘플본으로 복원되었습니다.");
+      _0xUpdateLockUIState();
+      alert("✓ 초기화되었습니다.");
     },
     setMode: function(m) {
       _0xMode = m;
@@ -2679,7 +2654,8 @@
         localStorage.setItem('speech_custom_teacher_sheet', _0xCfg.devSheet);
         localStorage.setItem('speech_dev_authorized', 'true');
         _0xUpdateSheetStatusUI();
-        alert("✓ 개발자(신윤기 수석) 마스터 시트가 연결되었습니다!");
+        _0xUpdateLockUIState();
+        alert("✓ 원작자(신윤기 수석) 인증 완료! 1~5번 고정 세트 편집 잠금도 해제되었습니다.");
         _0xW.open(_0xCfg.devSheet, "_blank");
         return;
       }
@@ -2778,6 +2754,16 @@
       const idx = parseInt(_0xD.getElementById('slotSelect').value, 10);
       const btn = _0xD.getElementById('btnTranslate');
       if (!val) { alert("번역하거나 등록할 문장을 입력해 주세요."); return; }
+
+      // 1~5번 원작자 고정 세트가 선택된 상태에서 타 사용자가 문장을 추가하면 자동으로 6번 슬롯(user_5)으로 전환하여 1~5번 보호
+      if (_0xIsCurrentSetLockedForUser()) {
+        _0xCurrentSetKey = 'user_5';
+        const hSel = _0xD.getElementById('historySelect');
+        if (hSel) hSel.value = 'user_5';
+        const mySaved6 = _0xLoadTeacherLocalDraft(_0xLang, 'user_5');
+        _0xList = mySaved6 || _0xGetDefaultSetList(_0xLang, 'user_5');
+        _0xUpdateLockUIState();
+      }
       btn.disabled = true; btn.innerText = _0xT('transWorking');
 
       const map = { "zh-CN":"zh-CN", "ko-KR":"ko", "en-US":"en", "ja-JP":"ja", "ar-SA":"ar", "fr-FR":"fr", "de-DE":"de", "es-ES":"es", "ru-RU":"ru", "vi-VN":"vi" };
@@ -2852,6 +2838,10 @@
       p.style.display = p.style.display === 'block' ? 'none' : 'block';
     },
     svCust: function() {
+      if (_0xIsCurrentSetLockedForUser()) {
+        alert("🔒 1~5번 문항 세트는 원작자(신윤기 수석)만 수정할 수 있습니다.\n상단 [내 문항 세트]에서 6번~10번 슬롯을 선택한 후 편집해 주세요!");
+        return;
+      }
       const arr = [];
       for (let i = 0; i < 7; i++) {
         const txt = _0xD.getElementById(`edit_target_${i}`).value.trim() || `문항 ${i + 1}`;
@@ -2890,12 +2880,17 @@
       }
     },
     importPreset: function() {
-      const code = prompt("📥 공유받으신 문항 세트 코드를 붙여넣어 주세요:");
+      if (_0xIsCurrentSetLockedForUser()) {
+        _0xCurrentSetKey = 'user_5';
+        const hSel = _0xD.getElementById('historySelect');
+        if (hSel) hSel.value = 'user_5';
+      }
+      const code = prompt("📥 공유받으신 문항 세트 코드를 붙여넣어 주세요 (6~10번 슬롯에 저장됩니다):");
       if (!code || !code.trim()) return;
       try {
         const parsed = JSON.parse(_0xDec(code.trim()));
         if (parsed && Array.isArray(parsed.items) && parsed.items.length > 0) {
-          if (parsed.lang && _0xPresetsByLang[parsed.lang]) {
+          if (parsed.lang && _0xLockedSetsByLang[parsed.lang]) {
             _0xLang = parsed.lang;
             _0xD.getElementById('langSelect').value = _0xLang;
           }
@@ -2935,16 +2930,16 @@
       qrBox.innerHTML = '';
       const m = su.match(/\/d\/([-\w]{20,})/) || su.match(/[-\w]{25,}/);
       const sid = m ? (m[1] || m[0]) : "";
-      const defForLang = _0xPresetsByLang[_0xLang] || _0xPresetsByLang['zh-CN'];
+      const defForLang = _0xGetDefaultSetList(_0xLang, _0xCurrentSetKey);
       const isDef = JSON.stringify(_0xList.map(i => i.text)) === JSON.stringify(defForLang.map(i => i.text));
       const base = _0xW.location.href.split('?')[0].split('#')[0];
       const qrUi = _0xD.getElementById('qrUiLangSelect').value;
       const uiParam = (qrUi && qrUi !== 'ko') ? `&u=${qrUi}` : "";
-      // 기본 샘플본이 아닌 교사 자작 문항인 경우 무조건 q= 파라미터에 선생님의 독립 문항을 담아 배포
-      if (isDef) _0xQrUrl = `${base}?s=${sid}&l=${_0xLang}${uiParam}`;
-      else {
+      if (isDef && _0xCurrentSetKey.startsWith('lock_')) {
+        _0xQrUrl = `${base}?s=${sid}&l=${_0xLang}&k=${_0xCurrentSetKey}${uiParam}`;
+      } else {
         const eq = btoa(unescape(encodeURIComponent(JSON.stringify(_0xList.map(i => i.text)))));
-        _0xQrUrl = `${base}?s=${sid}&l=${_0xLang}${uiParam}&q=${encodeURIComponent(eq)}`;
+        _0xQrUrl = `${base}?s=${sid}&l=${_0xLang}&k=${_0xCurrentSetKey}${uiParam}&q=${encodeURIComponent(eq)}`;
       }
       new QRCode(qrBox, { text: _0xQrUrl, width: 220, height: 220, colorDark: "#0f172a", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.L });
     },
@@ -3244,6 +3239,7 @@
     _0xUpdHistUI();
     _0xApplyUiLang();
     _0xBuildEd();
+    _0xUpdateLockUIState();
   });
 })(window, document);
 </script>

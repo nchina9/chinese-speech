@@ -10,7 +10,7 @@
 body { margin: 0; padding: 14px; background: #f4f7fb; color: #172033; font-family: Arial, "Noto Sans KR", sans-serif; }
 button, select, input { font: inherit; }
 button { cursor: pointer; }
-.app { max-width: 1260px; margin: 0 auto; }
+.app { max-width: 1240px; margin: 0 auto; }
 header { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
 h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .badge { font-size: 12px; font-weight: bold; color: #3867ff; background: #e8efff; padding: 3px 9px; border-radius: 12px; border: 1px solid #c7d6ff; }
@@ -22,8 +22,7 @@ h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; f
 .btn.purple { background: #7c3aed; color: #ffffff; border-color: #6d28d9; }
 .btn.teal { background: #0f766e; color: #ffffff; border-color: #115e59; }
 .btn.gold { background: #ca8a04; color: #ffffff; border-color: #a16207; }
-.btn.soft { background: #eff6ff; color: #1d4ed8; border-color: #93c5fd; }
-.layout { display: grid; grid-template-columns: 345px 1fr; gap: 16px; }
+.layout { display: grid; grid-template-columns: 330px 1fr; gap: 16px; }
 @media (max-width: 850px) { .layout { grid-template-columns: 1fr; } }
 .card { background: #ffffff; border-radius: 14px; padding: 15px; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,0.04); }
 .ctrl { margin-bottom: 12px; }
@@ -32,18 +31,16 @@ h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; f
 .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
 .confirm-btn { margin-top: 6px; width: 100%; padding: 7px; border-radius: 8px; border: 1px solid #3867ff; background: #eff6ff; color: #1d4ed8; font-weight: bold; font-size: 12px; }
 .confirm-btn.ok { background: #059669; border-color: #059669; color: #ffffff; }
-.lang-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
-.lang-btn { padding: 7px 4px; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 8px; font-weight: bold; font-size: 11.5px; }
+.lang-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.lang-btn { padding: 7px 6px; border: 1px solid #cbd5e1; background: #ffffff; border-radius: 8px; font-weight: bold; font-size: 12px; }
 .lang-btn.active { background: #e8efff; border-color: #3867ff; color: #3867ff; }
-.slot-panel { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px; margin-bottom: 12px; }
-.slot-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; margin-bottom: 8px; }
-.slot-btn { padding: 6px 2px; border: 1px solid #cbd5e1; border-radius: 6px; background: #ffffff; font-size: 11px; font-weight: bold; }
-.slot-btn.locked { background: #f1f5f9; color: #334155; }
-.slot-btn.editable { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
-.slot-btn.active { background: #3867ff; color: #ffffff; border-color: #3867ff; }
+.custom-box { display: none; background: #f8fafc; border: 1.5px solid #3867ff; border-radius: 10px; padding: 10px; margin-bottom: 12px; }
+.custom-box.show { display: block; }
+.preset-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 5px; margin-bottom: 8px; }
+.preset-btn { padding: 5px 6px; font-size: 11px; font-weight: bold; background: #ffffff; border: 1px solid #cbd5e1; border-radius: 6px; color: #334155; }
+.preset-btn:hover { background: #e2e8f0; }
 .words-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin-top: 6px; }
 .words-grid input { width: 100%; padding: 5px; font-size: 11.5px; text-align: center; font-weight: bold; border: 1px solid #cbd5e1; border-radius: 6px; }
-.words-grid input:disabled, .url-box:disabled { background: #e2e8f0; color: #475569; cursor: not-allowed; }
 .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; text-align: center; }
 .stat { background: #f8fafc; border-radius: 8px; padding: 8px 4px; border: 1px solid #e2e8f0; }
 .stat strong { display: block; font-size: 15px; }
@@ -63,24 +60,24 @@ h1 { margin: 0; font-size: 20px; display: flex; align-items: center; gap: 8px; f
 .game-title { font-size: 17px; font-weight: bold; }
 .player-sub { font-size: 12px; color: #3867ff; font-weight: bold; margin-top: 2px; }
 .timer { font-size: 22px; font-weight: bold; }
-.board-wrap { max-width: 600px; width: 100%; margin: 0 auto; }
+.board-wrap { max-width: 560px; width: 100%; margin: 0 auto; }
 #board { width: 100%; aspect-ratio: 1 / 1; display: grid; grid-template-columns: repeat(9, 1fr); grid-template-rows: repeat(9, 1fr); border: 2.5px solid #1e293b; background: #ffffff; }
-.cell { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; font-size: 15px; cursor: pointer; background: #ffffff; padding: 2px; text-align: center; word-break: keep-all; overflow: hidden; }
+.cell { border-right: 1px solid #cbd5e1; border-bottom: 1px solid #cbd5e1; display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: bold; font-size: 18px; cursor: pointer; background: #ffffff; }
 .cell.fixed { background: #f1f5f9; }
 .cell.rel { background: #f8faff; }
 .cell.sel { background: #dbeafe; box-shadow: inset 0 0 0 2px #3867ff; }
 .cell.err { background: #fee2e2; color: #b91c1c; }
-.pinyin { font-size: 12.5px; color: #0f172a; font-weight: bold; line-height: 1.15; margin-top: 2px; }
+.pinyin { font-size: 9px; color: #475569; font-weight: normal; line-height: 1.1; }
 .memo-mini { font-size: 9px; color: #64748b; line-height: 1.05; text-align: center; padding: 1px; }
 #keypad { width: 100%; display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
-.key { padding: 9px 4px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; font-weight: bold; font-size: 12.5px; line-height: 1.2; }
+.key { padding: 10px 4px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; font-weight: bold; font-size: 13.5px; }
 .key:hover { background: #f1f5f9; }
 .mode-row { display: flex; gap: 6px; }
 .mode-row button { flex: 1; padding: 6px; border: 1px solid #cbd5e1; border-radius: 8px; background: #ffffff; font-weight: bold; font-size: 12px; }
 .mode-row button.active { background: #172033; color: #ffffff; border-color: #172033; }
 .modal { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.55); z-index: 999; padding: 16px; }
 .modal.show { display: flex; }
-.modal-box { width: min(490px, 100%); background: #ffffff; border-radius: 14px; padding: 20px; position: relative; max-height: 90vh; overflow-y: auto; }
+.modal-box { width: min(460px, 100%); background: #ffffff; border-radius: 14px; padding: 20px; position: relative; max-height: 90vh; overflow-y: auto; }
 .close-x { position: absolute; top: 10px; right: 14px; border: none; background: none; font-size: 22px; color: #64748b; }
 #qrCanvasWrap { display: flex; justify-content: center; align-items: center; padding: 14px; margin: 10px auto; border: 1px solid #cbd5e1; border-radius: 10px; width: fit-content; background: #ffffff; }
 .url-box { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 11.5px; margin-top: 6px; }
@@ -93,15 +90,14 @@ body.student-mode .teacher-only { display: none; }
     <div>
       <h1>
         <span>멀티 교과 학습 스도쿠</span>
-        <span class="badge">개발자: 신윤기 · GitHub Pages</span>
+        <span class="badge">개발자: 신윤기 · 복구본</span>
       </h1>
     </div>
     <div class="top-btns">
       <button type="button" class="btn green" id="btnStart">▶ 시작</button>
       <button type="button" class="btn amber" id="btnPause">⏸ 멈춤</button>
-      <button type="button" class="btn soft teacher-only" id="btnCreatorUnlock">🔑 원작자 잠금해제</button>
       <button type="button" class="btn purple teacher-only" id="btnOpenQr">📱 학생용 QR</button>
-      <button type="button" class="btn teal teacher-only" id="btnOpenSheetCopy">📋 타교사 시트 복사</button>
+      <button type="button" class="btn teal teacher-only" id="btnOpenSheetCopy">📋 시트 복사</button>
       <button type="button" class="btn primary teacher-only" id="btnNew">새 게임</button>
       <button type="button" class="btn teacher-only" id="btnReset">다시 시작</button>
     </div>
@@ -110,7 +106,7 @@ body.student-mode .teacher-only { display: none; }
   <div class="layout">
     <aside class="card">
       <div class="ctrl">
-        <label>학번 및 이름 (가입 불필요 · 필수 입력)</label>
+        <label>학번 및 이름 (필수)</label>
         <div class="row2">
           <input type="text" id="stuId" placeholder="학번 (예: 20101)">
           <input type="text" id="stuName" placeholder="이름 (예: 홍길동)">
@@ -119,30 +115,34 @@ body.student-mode .teacher-only { display: none; }
       </div>
 
       <div class="ctrl teacher-only">
-        <label>① 언어 선택</label>
+        <label>콘텐츠 선택</label>
         <div class="lang-grid" id="langGrid">
-          <button type="button" class="lang-btn active" data-lang="chinese">🇨🇳 중국어</button>
+          <button type="button" class="lang-btn active" data-lang="chinese">🇨🇳 중국어 숫자</button>
+          <button type="button" class="lang-btn" data-lang="number">🔢 숫자</button>
           <button type="button" class="lang-btn" data-lang="korean">🇰🇷 한국어</button>
           <button type="button" class="lang-btn" data-lang="english">🇺🇸 영어</button>
           <button type="button" class="lang-btn" data-lang="hanja">🀄 한자</button>
-          <button type="button" class="lang-btn" data-lang="japanese">🇯🇵 일본어</button>
+          <button type="button" class="lang-btn" data-lang="custom">✏️ 단어지정</button>
         </div>
       </div>
 
-      <div class="slot-panel teacher-only">
-        <label style="display:block;font-weight:bold;font-size:12.5px;margin-bottom:4px;">② 학습 세트 (1~5번 원작자 고정 / 6~10번 편집 가능)</label>
-        <div class="slot-grid" id="slotGrid"></div>
-        <div id="slotLockInfo" style="font-size:11px;color:#0f766e;font-weight:bold;margin-bottom:4px;">🔒 1~5번은 원작자(신윤기) 전용 고정 세트입니다.</div>
-        <input type="text" id="slotTopicInput" class="url-box" placeholder="학습 주제명" style="margin-top:0;margin-bottom:6px;">
-        <div class="words-grid" id="slotWordsGrid"></div>
+      <div class="custom-box teacher-only" id="customBox">
+        <div class="preset-grid">
+          <button type="button" class="preset-btn" id="presetSolar">🪐 태양계</button>
+          <button type="button" class="preset-btn" id="presetScience">⚗️ 기초 과학</button>
+          <button type="button" class="preset-btn" id="presetHistory">📜 한국사</button>
+          <button type="button" class="preset-btn" id="presetMath">📐 수학·경제</button>
+        </div>
+        <input type="text" id="customTopic" class="url-box" placeholder="학습 주제어 (예: 다국어 인사)" style="margin-bottom:6px;">
+        <div class="words-grid" id="customWordsGrid"></div>
         <div class="row2" style="margin-top:8px;">
-          <button type="button" class="btn primary" id="btnSaveSlot">✓ 현재 세트 적용·저장</button>
-          <button type="button" class="btn purple" id="btnSlotQr">📱 이 세트로 QR</button>
+          <button type="button" class="btn primary" id="btnApplyCustom">✓ 단어 적용</button>
+          <button type="button" class="btn purple" id="btnCustomQr">📱 QR 생성</button>
         </div>
       </div>
 
       <div class="ctrl teacher-only">
-        <label>③ 난이도</label>
+        <label>난이도</label>
         <select id="diffSelect">
           <option value="very_easy" selected>아주 쉬움 (10칸)</option>
           <option value="easy">쉬움 (38칸)</option>
@@ -152,7 +152,7 @@ body.student-mode .teacher-only { display: none; }
       </div>
 
       <div class="ctrl teacher-only">
-        <label>④ 입력 모드</label>
+        <label>입력 모드</label>
         <div class="mode-row">
           <button type="button" class="active" id="modeNormal">일반</button>
           <button type="button" id="modeMemo">메모</button>
@@ -169,10 +169,10 @@ body.student-mode .teacher-only { display: none; }
       <div class="msg" id="msgBox">단어를 누르면 해당 언어 발음이 재생됩니다.</div>
 
       <div class="teacher-box teacher-only">
-        <div class="teacher-title">타교사 시트 복사 (구글 아이디 인증 필수)</div>
-        <div class="teacher-note">타교사는 반드시 구글 아이디(이메일)를 인증한 뒤 이 시점 기준 자료만 복사·연동해야 합니다.</div>
+        <div class="teacher-title">타교사 시트 복사 (현재 시점 자료만 복사)</div>
+        <div class="teacher-note">타교사 복사 시 기존 누적 기록을 제외하고 현재 시점 설정/기준 자료만 새 시트로 내보냅니다.</div>
         <div class="row2">
-          <button type="button" class="btn teal" id="btnOpenSheetCopySide">🔐 구글 인증·복사</button>
+          <button type="button" class="btn teal" id="btnCopySnapshotSheet">📄 시점 자료 복사</button>
           <button type="button" class="btn green" id="btnGoSheet">📊 내 시트 보기</button>
         </div>
       </div>
@@ -190,7 +190,7 @@ body.student-mode .teacher-only { display: none; }
     <main class="card">
       <div class="game-top">
         <div>
-          <div class="game-title" id="gameTitle">중국어 1번 세트 스도쿠</div>
+          <div class="game-title" id="gameTitle">중국어 숫자 스도쿠</div>
           <div class="player-sub" id="playerSub">도전자: 미입력</div>
         </div>
         <div class="timer" id="timerBox">00:00</div>
@@ -206,10 +206,10 @@ body.student-mode .teacher-only { display: none; }
 <div class="modal" id="qrModal">
   <div class="modal-box" style="text-align:center;">
     <button type="button" class="close-x" id="btnCloseQr">x</button>
-    <h3 id="qrTitle" style="margin:0 0 8px 0;">학생용 스도쿠 QR (가입 없이 접속)</h3>
-    <div style="font-size:12px;color:#475569;margin-bottom:8px;">학생은 별도 가입/로그인 없이 QR만 찍고 학번·이름 입력 후 바로 참여합니다.</div>
+    <h3 id="qrTitle" style="margin:0 0 8px 0;">학생용 스도쿠 QR</h3>
+    <div style="font-size:12px;color:#475569;margin-bottom:8px;">학생이 QR을 스캔하면 학번·이름 입력과 시작/멈춤, 스도쿠 화면만 열립니다.</div>
     <div id="qrCanvasWrap"></div>
-    <input type="text" id="qrBaseUrl" class="url-box" value="https://nchina9.github.io/chinese-speech/">
+    <input type="text" id="qrBaseUrl" class="url-box" placeholder="웹 앱 주소 (/exec)">
     <input type="text" id="qrShareUrl" class="url-box" readonly style="background:#f8fafc;">
     <div class="row2" style="margin-top:10px;">
       <button type="button" class="btn primary" id="btnCopyQrUrl">📋 링크 복사</button>
@@ -221,29 +221,20 @@ body.student-mode .teacher-only { display: none; }
 <div class="modal" id="sheetModal">
   <div class="modal-box">
     <button type="button" class="close-x" id="btnCloseSheet">x</button>
-    <h3 style="margin:0 0 8px 0;color:#0f766e;">🔐 타교사 구글 아이디 인증 및 시트 복사</h3>
+    <h3 style="margin:0 0 8px 0;color:#0f766e;">타교사 시트 복사 및 연동</h3>
     <div style="font-size:12px;color:#475569;line-height:1.45;margin-bottom:10px;">
-      타교사는 <strong>구글 아이디(이메일)를 먼저 인증</strong>한 뒤, <strong>이 시점 기준 자료만 포함된 시트 복사</strong>를 진행해 주세요.
+      1. [시점 자료 복사]를 누르면 <strong>이 시점 기준 자료만 포함된 스냅샷</strong>이 생성되고 시트 복사 창이 열립니다.<br>
+      2. 복사한 시트의 URL과 웹 앱(/exec) 주소를 아래에 입력해 우리 반 성적만 따로 수집할 수 있습니다.
     </div>
-
-    <label style="display:block;font-size:12px;font-weight:bold;margin-bottom:4px;">1. 교사 구글 아이디(이메일) 인증 (필수)</label>
-    <div class="row2">
-      <input type="text" id="teacherGoogleEmail" class="url-box" placeholder="teacher@gmail.com" style="margin-top:0;">
-      <button type="button" class="btn primary" id="btnVerifyTeacherEmail">✓ 구글 아이디 인증</button>
-    </div>
-    <div id="teacherAuthStatus" class="msg" style="margin-top:6px;">구글 아이디 인증 대기 중</div>
-
-    <label style="display:block;font-size:12px;font-weight:bold;margin-top:10px;margin-bottom:4px;">2. 복사한 내 시트 URL</label>
+    <label style="display:block;font-size:12px;font-weight:bold;margin-bottom:4px;">내 시트 URL</label>
     <input type="text" id="mySheetUrlInput" class="url-box" placeholder="https://docs.google.com/spreadsheets/d/...">
-
-    <label style="display:block;font-size:12px;font-weight:bold;margin-top:8px;margin-bottom:4px;">3. 내 시트 웹 앱 주소 (/exec)</label>
+    <label style="display:block;font-size:12px;font-weight:bold;margin-top:8px;margin-bottom:4px;">내 웹 앱 주소 (/exec)</label>
     <input type="text" id="myExecUrlInput" class="url-box" placeholder="https://script.google.com/macros/s/.../exec">
-
     <div class="row2" style="margin-top:12px;">
       <button type="button" class="btn primary" id="btnSaveSheetConf">💾 설정 저장</button>
-      <button type="button" class="btn teal" id="btnDoSnapshotNow">📄 시점 자료만 복사</button>
+      <button type="button" class="btn teal" id="btnDoSnapshotNow">📥 이 시점 자료만 생성</button>
     </div>
-    <div id="sheetCopyMsg" class="msg" style="margin-top:10px;">인증 완료 후 [시점 자료만 복사]를 눌러주세요.</div>
+    <div id="sheetCopyMsg" class="msg" style="margin-top:10px;">대기 중</div>
   </div>
 </div>
 
@@ -268,182 +259,26 @@ body.student-mode .teacher-only { display: none; }
 </div>
 
 <script>
-var GITHUB_PAGES_URL = "https://nchina9.github.io/chinese-speech/";
 var DEFAULT_WEB_APP_URL = "https://script.google.com/macros/s/AKfycbxXn4OhVzIPM0HpNGoT7xiuTyyXCuLSoVwrPIaeGfL03q9uPBqnztaBf_4DHjP4Kl-r/exec";
 var MASTER_SHEET_COPY_URL = "https://docs.google.com/spreadsheets/d/1N7sbQeMYZgiUXL8jumBXB6zme0D3azm7LEzPRdeXM14/copy";
 var DEFAULT_SHEET_VIEW_URL = "https://docs.google.com/spreadsheets/d/1N7sbQeMYZgiUXL8jumBXB6zme0D3azm7LEzPRdeXM14/edit";
-var TEACHER_AUTH_KEY = "sudoku_teacher_google_email_gh_v1";
-var USER_SLOTS_KEY = "sudoku_user_slots_6_10_gh_v1";
-var CREATOR_UNLOCK_KEY = "sudoku_creator_unlocked_gh_v1";
 
-// 원작자(신윤기) 고정 1~5번 세트 (한국어 맞춤법 교정 및 언어별 번역 완료)
-var FIXED_PRESETS = {
-  chinese: [
-    {
-      topic: "1. 자기소개·인사",
-      words: ["我叫○○○", "你叫什么名字？", "你的电话号码是多少？", "你今年多大？", "一二三四五六七八九十", "圣诞快乐", "早上好", "再见", "你好"]
-    },
-    {
-      topic: "2. 감사·사과·감정",
-      words: ["谢谢", "不客气", "对不起", "没关系", "真开心", "真有趣", "我想你", "你真棒", "容易·难"]
-    },
-    {
-      topic: "3. 감탄·시간·초대",
-      words: ["真了不起", "现在几点？", "七点四十五分", "真的吗？", "这里风景真美", "我爱你", "有机会来韩国玩吧", "太棒了", "欢迎光临"]
-    },
-    {
-      topic: "4. 능력·희망·선물",
-      words: ["我会游泳", "你喜欢什么？", "你将来想做什么？", "我想当警察", "哪个更好？", "这是送给你的礼物", "今天天气真好", "太好了", "加油"]
-    },
-    {
-      topic: "5. 건강·길찾기·쇼핑",
-      words: ["身体怎么样？", "我有点儿不舒服", "洗手间在哪里？", "一直往前走", "这个多少钱？", "便宜一点儿吧", "真好吃", "谢谢惠顾", "慢走"]
-    }
-  ],
-  korean: [
-    {
-      topic: "1. 자기소개·인사",
-      words: ["제 이름은 ○○○입니다.", "이름이 뭐예요?", "전화번호가 뭐예요?", "올해 몇 살이에요?", "숫자 1~10", "메리 크리스마스", "굿모닝", "잘 가요", "안녕하세요"]
-    },
-    {
-      topic: "2. 감사·사과·감정",
-      words: ["고마워요", "천만에요", "미안해요", "괜찮아요", "신난다", "재미있다", "보고 싶다", "당신 참 멋집니다", "쉬워요, 어려워요"]
-    },
-    {
-      topic: "3. 감탄·시간·초대",
-      words: ["정말 대단하다", "지금 몇 시예요?", "7시 45분입니다", "정말이니?", "이곳 풍경이 멋집니다", "당신을 사랑합니다", "기회 되면 한국에 놀러 오세요", "환영합니다", "반가워요"]
-    },
-    {
-      topic: "4. 능력·희망·선물",
-      words: ["나는 수영을 할 수 있어요", "당신은 무엇을 좋아하나요?", "당신의 장래 희망은 무엇인가요?", "저는 경찰관이 되고 싶어요", "어느 것이 더 좋아요?", "당신에게 줄 선물이에요", "오늘 날씨가 참 좋아요", "고맙습니다", "행복하세요"]
-    },
-    {
-      topic: "5. 건강·길찾기·쇼핑",
-      words: ["컨디션이 어때요?", "몸이 좀 아파요", "화장실이 어디예요?", "앞으로 쭉 가세요", "이것은 얼마입니까?", "깎아 주세요", "맛있어요", "잘 먹겠습니다", "안녕히 계세요"]
-    }
-  ],
-  english: [
-    {
-      topic: "1. Introduction & Greetings",
-      words: ["My name is ___.", "What is your name?", "What is your phone number?", "How old are you?", "Numbers 1 to 10", "Merry Christmas", "Good morning", "Goodbye", "Hello"]
-    },
-    {
-      topic: "2. Thanks, Apology & Feelings",
-      words: ["Thank you", "You're welcome", "I'm sorry", "It's okay", "I'm excited", "It's fun", "I miss you", "You are awesome", "Easy, Difficult"]
-    },
-    {
-      topic: "3. Praise, Time & Invitation",
-      words: ["That's amazing", "What time is it now?", "It is 7:45", "Really?", "The scenery here is great", "I love you", "Visit Korea sometime", "Welcome", "See you soon"]
-    },
-    {
-      topic: "4. Ability, Dream & Gift",
-      words: ["I can swim", "What do you like?", "What is your dream?", "I want to be a police officer", "Which one is better?", "This is a gift for you", "The weather is nice today", "Good luck", "Have a nice day"]
-    },
-    {
-      topic: "5. Health, Directions & Shopping",
-      words: ["How are you feeling?", "I feel a little sick", "Where is the restroom?", "Go straight ahead", "How much is this?", "Please give a discount", "It's delicious", "Thank you very much", "Take care"]
-    }
-  ],
-  hanja: [
-    {
-      topic: "1. 自我紹介·人事",
-      words: ["我名○○○", "姓名何也", "電話番號", "今年幾歲", "一二三四五六七八九十", "聖誕快樂", "早安", "再見", "你好"]
-    },
-    {
-      topic: "2. 感謝·謝過·感情",
-      words: ["感謝", "不客氣", "對不起", "無關係", "欣喜", "興味", "思念", "帥氣", "難易"]
-    },
-    {
-      topic: "3. 感歎·時間·招待",
-      words: ["大端", "現在幾時", "七時四十五分", "真實", "風景絕佳", "愛慕", "來韓遊覽", "歡迎", "平安"]
-    },
-    {
-      topic: "4. 能力·希望·膳物",
-      words: ["水泳可能", "所好何物", "將來希望", "警察官志望", "何者更佳", "贈呈膳物", "今日晴朗", "幸福", "健勝"]
-    },
-    {
-      topic: "5. 健康·方向·購物",
-      words: ["健康如何", "身體不適", "化粧室何處", "前方直進", "此物幾何", "割引付託", "美味", "多謝", "安寧"]
-    }
-  ],
-  japanese: [
-    {
-      topic: "1. 自己紹介・あいさつ",
-      words: ["私は○○○です", "お名前は何ですか", "電話番号は何番ですか", "今年何歳ですか", "一二三四五六七八九十", "メリークリスマス", "おはようございます", "さようなら", "こんにちは"]
-    },
-    {
-      topic: "2. 感謝・謝罪・気持ち",
-      words: ["ありがとうございます", "どういたしまして", "ごめんなさい", "大丈夫です", "わくわくします", "面白いです", "会いたいです", "本当に素敵ですね", "簡単・難しい"]
-    },
-    {
-      topic: "3. 感嘆・時間・招待",
-      words: ["本当にすごいですね", "今何時ですか", "7時45分です", "本当ですか", "ここの景色は素敵です", "愛しています", "機会があれば韓国へ来てください", "ようこそ", "またね"]
-    },
-    {
-      topic: "4. 能力・将来の夢・贈り物",
-      words: ["私は泳ぐことができます", "何が好きですか", "将来の夢は何ですか", "警察官になりたいです", "どちらがいいですか", "あなたへのプレゼントです", "今日は天気がいいですね", "頑張って", "お元気で"]
-    },
-    {
-      topic: "5. 体調・道案内・買い物",
-      words: ["体調はどうですか", "少し具合が悪いです", "トイレはどこですか", "まっすぐ行ってください", "これはいくらですか", "まけてください", "美味しいです", "ごちそうさま", "気をつけて"]
-    }
-  ]
+var WORDS = {
+  chinese: ["一","二","三","四","五","六","七","八","九"],
+  number: ["1","2","3","4","5","6","7","8","9"],
+  korean: ["사과","학교","친구","선생님","학생","음악","책","여행","공부"],
+  english: ["apple","school","friend","teacher","student","music","book","travel","study"],
+  hanja: ["學","生","校","友","先","中","國","文","語"],
+  custom: ["태양","수성","금성","지구","화성","목성","토성","천왕성","해왕성"]
 };
+var PINYIN = { "一":"yī","二":"èr","三":"sān","四":"sì","五":"wǔ","六":"liù","七":"qī","八":"bā","九":"jiǔ" };
+var BLANKS = { very_easy: 10, easy: 38, normal: 46, hard: 52 };
 
-var CHINESE_PINYIN_MAP = {
-  "我叫○○○": "wǒ jiào ○○○",
-  "你叫什么名字？": "nǐ jiào shénme míngzi?",
-  "你的电话号码是多少？": "nǐ de diànhuà hàomǎ shì duōshao?",
-  "你今年多大？": "nǐ jīnnián duō dà?",
-  "一二三四五六七八九十": "yī èr sān sì wǔ liù qī bā jiǔ shí",
-  "圣诞快乐": "Shèngdàn kuàilè",
-  "早上好": "zǎoshang hǎo",
-  "再见": "zàijiàn",
-  "你好": "nǐ hǎo",
-  "谢谢": "xièxie",
-  "不客气": "bú kèqi",
-  "对不起": "duìbuqǐ",
-  "没关系": "méi guānxi",
-  "真开心": "zhēn kāixīn",
-  "真有趣": "zhēn yǒuqù",
-  "我想你": "wǒ xiǎng nǐ",
-  "你真棒": "nǐ zhēn bàng",
-  "容易·难": "róngyì · nán",
-  "真了不起": "zhēn liǎobuqǐ",
-  "现在几点？": "xiànzài jǐ diǎn?",
-  "七点四十五分": "qī diǎn sìshíwǔ fēn",
-  "真的吗？": "zhēn de ma?",
-  "这里风景真美": "zhèlǐ fēngjǐng zhēn měi",
-  "我爱你": "wǒ ài nǐ",
-  "有机会来韩国玩吧": "yǒu jīhuì lái Hánguó wán ba",
-  "太棒了": "tài bàng le",
-  "欢迎光临": "huānyíng guānglín",
-  "我会游泳": "wǒ huì yóuyǒng",
-  "你喜欢什么？": "nǐ xǐhuan shénme?",
-  "你将来想做什么？": "nǐ jiānglái xiǎng zuò shénme?",
-  "我想当警察": "wǒ xiǎng dāng jǐngchá",
-  "哪个更好？": "nǎge gèng hǎo?",
-  "这是送给你的礼物": "zhè shì sòng gěi nǐ de lǐwù",
-  "今天天气真好": "jīntiān tiānqì zhēn hǎo",
-  "太好了": "tài hǎo le",
-  "加油": "jiāyóu",
-  "身体怎么样？": "shēntǐ zěnmeyàng?",
-  "我有点儿不舒服": "wǒ yǒudiǎnr bù shūfu",
-  "洗手间在哪里？": "xǐshǒujiān zài nǎlǐ?",
-  "一直往前走": "yìzhí wǎng qián zǒu",
-  "这个多少钱？": "zhège duōshao qián?",
-  "便宜一点儿吧": "piányi yìdiǎnr ba",
-  "真好吃": "zhēn hǎochī",
-  "谢谢惠顾": "xièxie huìgù",
-  "慢走": "màn zǒu"
-};
-
+// 한자 숫자 및 중국어 간체자/어휘 판별용 문자셋
 var ZH_NUMERAL_CHARS = "零一二三四五六七八九十百千万亿壹贰叁肆伍陆柒捌玖拾佰仟";
 var ZH_SIMPLIFIED_CHARS = "凤莲袜东车书爱学国体发关门头见说话红鱼马鸟龙风云电气时分点半差刻们这那哪谁什么怎么为几好妈爸哥姐弟妹师友汉语吃喝买看去来在有没不很太都也和的了吗呢吧请谢对起再见万与丑专业丛丝丢两严丧个丰临丽举么义乌乐乔习乡买乱争于亏云亚产亩亲亵亿仅从仑仓仪众优伙会伞伟传伤伦伪伫伯伴伸似但位低住体何余佛作佣佩佯佳使侃例侍供依侠侣侥侦侧侨侪侬侮侯侵便促俄俊俏俐俗俘保信俩俭修俯俱俸俺倍倒倔倘候倚借倡倦倩倪伦倬倭债值倾假伟偏做停健偶偷偿傀傅傍储催傲傻像僚僧僵僻儒尽尝层履岁岂岗岛岩岭岳岸峡峰崇川州巡帅师席帐带常帧帮幂幅幕干并广庄庆庇床序库应底店庙府庞废度座庭庶康庸廉廊廓延建开异弃张弥弦弯弱弹强归当录彦彻彼往征径待很律徐徒得御复循微德徽";
 
-var BLANKS = { very_easy: 10, easy: 38, normal: 46, hard: 52 };
 var curLang = "chinese";
-var curSlotIdx = 0; // 0..4 = 1~5번 고정, 5..9 = 6~10번 편집 가능
 var curDiff = "very_easy";
 var sol = [];
 var board = [];
@@ -457,6 +292,7 @@ var score = 300;
 var elapsed = 0;
 var paused = false;
 var finished = false;
+var stuConfirmed = false;
 var tickId = null;
 
 function safeGet(k) {
@@ -466,10 +302,6 @@ function safeSet(k, v) {
   try { if (window.localStorage) window.localStorage.setItem(k, v); } catch (e) {}
 }
 
-function isCreatorUnlocked() {
-  return safeGet(CREATOR_UNLOCK_KEY) === "true";
-}
-
 function setMsg(t, cls) {
   var el = document.getElementById("msgBox");
   if (!el) return;
@@ -477,42 +309,31 @@ function setMsg(t, cls) {
   el.className = "msg" + (cls ? " " + cls : "");
 }
 
-function loadUserSlots() {
-  try {
-    var raw = safeGet(USER_SLOTS_KEY);
-    return raw ? JSON.parse(raw) : {};
-  } catch (e) { return {}; }
-}
-
-function saveUserSlots(obj) {
-  safeSet(USER_SLOTS_KEY, JSON.stringify(obj));
-}
-
-function getSlotData(lang, slotIdx) {
-  var store = loadUserSlots();
-  var key = lang + "_" + slotIdx;
-  if (store[key] && Array.isArray(store[key].words) && store[key].words.length === 9) {
-    return store[key];
+function getCustomInputWords() {
+  var list = [];
+  for (var i = 0; i < 9; i++) {
+    var inp = document.getElementById("cw_" + i);
+    var val = inp && inp.value ? inp.value.replace(/^\s+|\s+$/g, "") : "";
+    list.push(val || WORDS.custom[i]);
   }
-  if (slotIdx < 5 && FIXED_PRESETS[lang] && FIXED_PRESETS[lang][slotIdx]) {
-    return FIXED_PRESETS[lang][slotIdx];
-  }
-  return {
-    topic: (slotIdx + 1) + "번 사용자 세트",
-    words: ["단어1", "단어2", "단어3", "단어4", "단어5", "단어6", "단어7", "단어8", "단어9"]
-  };
+  return list;
 }
 
 function getActiveWords() {
-  return getSlotData(curLang, curSlotIdx).words;
+  if (curLang === "custom") return getCustomInputWords();
+  return WORDS[curLang] || WORDS.chinese;
 }
 
 function getTopicLabel() {
-  var langNames = { chinese: "중국어", korean: "한국어", english: "영어", hanja: "한자", japanese: "일본어" };
-  var sData = getSlotData(curLang, curSlotIdx);
-  return (langNames[curLang] || "") + " · " + (sData.topic || ((curSlotIdx + 1) + "번 세트"));
+  if (curLang === "custom") {
+    var t = (document.getElementById("customTopic").value || "").replace(/^\s+|\s+$/g, "");
+    return t || "단어지정";
+  }
+  var map = { chinese: "중국어 숫자", number: "숫자", korean: "한국어", english: "영어", hanja: "한자" };
+  return map[curLang] || "중국어 숫자";
 }
 
+// 9개 단어 중 간체자(또는 한자숫자)가 1개라도 있으면 전체를 중국어(zh-CN)로 판별
 function hasAnyChineseInSet(wordsList) {
   if (!wordsList || !wordsList.length) return false;
   for (var i = 0; i < wordsList.length; i++) {
@@ -530,19 +351,31 @@ function hasAnyChineseInSet(wordsList) {
 function detectSpeakLang(text) {
   var str = String(text || "").replace(/^\s+|\s+$/g, "");
   if (!str) return "ko-KR";
+
   if (curLang === "chinese") return "zh-CN";
   if (curLang === "english") return "en-US";
-  if (curLang === "japanese") return "ja-JP";
-  if (curLang === "korean") return "ko-KR";
+  if (curLang === "korean" || curLang === "number") return "ko-KR";
 
   var activeWords = getActiveWords();
-  if (hasAnyChineseInSet(activeWords)) return "zh-CN";
+  // 9개 단어 중 간체자/한자숫자가 1개라도 있으면 모두 중국어로 읽기
+  if (hasAnyChineseInSet(activeWords)) {
+    return "zh-CN";
+  }
+
+  // 한글 용어는 한글로 발음
   if (/[가-힣]/.test(str)) return "ko-KR";
-  if (curLang === "hanja" || /[\u4e00-\u9fff]/.test(str)) return "ko-KR";
+
+  // 한자 전용 단어(간체자/한자숫자 미포함 시)
+  if (curLang === "hanja" || /[\u4e00-\u9fff]/.test(str)) {
+    return "ko-KR";
+  }
+
+  // 기타 외국어 발음 판별
   if (/[\u3040-\u30ff]/.test(str)) return "ja-JP";
-  if (/[äöüßÄÖÜ]/.test(str)) return "de-DE";
-  if (/[ñ¿¡áéíóúÁÉÍÓÚ]/.test(str)) return "es-ES";
-  if (/[çàâêîôûëïüÿœæÇÀÂÊÎÔÛ]/.test(str)) return "fr-FR";
+  if (/[äöüßÄÖÜ]/.test(str) || /\b(danke|hallo|bitte|freund|wasser|haus|morgen|gut|schon|schön)\b/i.test(str)) return "de-DE";
+  if (/[ñ¿¡áéíóúÁÉÍÓÚ]/.test(str) || /\b(hola|gracias|amigo|casa|agua|buenos|suerte)\b/i.test(str)) return "es-ES";
+  if (/[çàâêîôûëïüÿœæÇÀÂÊÎÔÛ]/.test(str) || /\b(bonjour|merci|amour|ami|maison|eau|salut)\b/i.test(str)) return "fr-FR";
+
   if (/^[a-zA-Z\s'-]+$/.test(str)) return "en-US";
   return "ko-KR";
 }
@@ -550,7 +383,6 @@ function detectSpeakLang(text) {
 function speakWord(text) {
   var str = String(text || "").replace(/^\s+|\s+$/g, "");
   if (!str) return;
-  var cleanSpeak = str.replace(/○○○/g, "OO");
   var langCode = detectSpeakLang(str);
   var langNames = {
     "zh-CN": "중국어",
@@ -566,7 +398,7 @@ function speakWord(text) {
     if (window.speechSynthesis) {
       try { window.speechSynthesis.cancel(); } catch (e0) {}
       if (typeof SpeechSynthesisUtterance !== "undefined") {
-        var utter = new SpeechSynthesisUtterance(cleanSpeak);
+        var utter = new SpeechSynthesisUtterance(str);
         utter.lang = langCode;
         utter.rate = 0.85;
         utter.pitch = 1.0;
@@ -586,56 +418,6 @@ function speakWord(text) {
   } catch (e2) {}
 
   setMsg("🔊 [" + (langNames[langCode] || langCode) + " 발음] " + str, "ok");
-}
-
-function renderSlotControls() {
-  var grid = document.getElementById("slotGrid");
-  if (!grid) return;
-  grid.innerHTML = "";
-  for (var i = 0; i < 10; i++) {
-    (function(idx) {
-      var btn = document.createElement("button");
-      btn.type = "button";
-      var isLocked = (idx < 5 && !isCreatorUnlocked());
-      btn.className = "slot-btn " + (idx < 5 ? "locked" : "editable") + (curSlotIdx === idx ? " active" : "");
-      btn.textContent = (idx < 5 ? "🔒" : "✏️") + (idx + 1) + "번";
-      btn.onclick = function() {
-        curSlotIdx = idx;
-        renderSlotControls();
-        startNewGame();
-      };
-      grid.appendChild(btn);
-    })(i);
-  }
-
-  var sData = getSlotData(curLang, curSlotIdx);
-  var locked = (curSlotIdx < 5 && !isCreatorUnlocked());
-  var infoEl = document.getElementById("slotLockInfo");
-  if (locked) {
-    infoEl.textContent = "🔒 1~5번은 원작자(신윤기) 전용 고정 세트입니다. (타사용자는 6~10번 편집 가능)";
-    infoEl.style.color = "#0f766e";
-  } else if (curSlotIdx < 5 && isCreatorUnlocked()) {
-    infoEl.textContent = "🔓 원작자 잠금 해제됨: 1~5번 기본 세트를 편집할 수 있습니다.";
-    infoEl.style.color = "#b45309";
-  } else {
-    infoEl.textContent = "✏️ 6~10번 사용자 편집 슬롯: 자유롭게 수정·저장할 수 있습니다.";
-    infoEl.style.color = "#065f46";
-  }
-
-  var topicInp = document.getElementById("slotTopicInput");
-  topicInp.value = sData.topic || "";
-  topicInp.disabled = locked;
-
-  var wGrid = document.getElementById("slotWordsGrid");
-  wGrid.innerHTML = "";
-  for (var w = 0; w < 9; w++) {
-    var inp = document.createElement("input");
-    inp.type = "text";
-    inp.id = "sw_" + w;
-    inp.value = (sData.words && sData.words[w]) ? sData.words[w] : "";
-    inp.disabled = locked;
-    wGrid.appendChild(inp);
-  }
 }
 
 function randShuffle(arr) {
@@ -748,10 +530,10 @@ function renderBoard() {
         if (!fixed[r][c] && val !== sol[r][c]) div.className += " err";
         var wText = words[val - 1] || "";
         div.textContent = wText;
-        if (curLang === "chinese" && CHINESE_PINYIN_MAP[wText]) {
+        if (curLang === "chinese" && PINYIN[wText]) {
           var pySpan = document.createElement("span");
           pySpan.className = "pinyin";
-          pySpan.textContent = CHINESE_PINYIN_MAP[wText];
+          pySpan.textContent = PINYIN[wText];
           div.appendChild(pySpan);
         }
       } else if (memos[cellIndex] && memos[cellIndex].length > 0) {
@@ -864,7 +646,7 @@ function putVal(numVal) {
 function getHistoryKey() {
   var sid = (document.getElementById("stuId").value || "guest").replace(/^\s+|\s+$/g, "");
   var sname = (document.getElementById("stuName").value || "student").replace(/^\s+|\s+$/g, "");
-  return "sudoku_hist_gh_v1_" + sid + "_" + sname;
+  return "sudoku_hist_v11_" + sid + "_" + sname;
 }
 
 function loadHist() {
@@ -892,7 +674,7 @@ function renderHist() {
   var rows = "";
   for (var i = 0; i < list.length; i++) {
     sum += Number(list[i].score || 0);
-    rows += "<tr><td>" + (i + 1) + "차<\/td><td>" + list[i].topic + "<\/td><td>" + list[i].time + "<\/td><td>" + list[i].score + "<\/td><\/tr>";
+    rows += "<tr><td>" + (i + 1) + "차</td><td>" + list[i].topic + "</td><td>" + list[i].time + "</td><td>" + list[i].score + "</td><\/tr>";
   }
   totalEl.textContent = "누적 " + sum + "점 (" + list.length + "/10)";
   wrap.innerHTML = "<table class='hist-table'><thead><tr><th>차시<\/th><th>주제<\/th><th>시간<\/th><th>점수<\/th><\/tr><\/thead><tbody>" + rows + "<\/tbody><\/table>";
@@ -909,14 +691,35 @@ function sendResultToSheet(payload, statusEl) {
     payload.allowCustomSheet = true;
   }
 
-  if (typeof fetch !== "function" || !targetExec) return;
-  fetch(targetExec, {
+  if (typeof google !== "undefined" && google.script && google.script.run && typeof google.script.run.saveSudokuResult === "function") {
+    google.script.run
+      .withSuccessHandler(function(res) {
+        if (res && res.result === "success") {
+          statusEl.textContent = "✅ 시트(" + (res.sheetName || "연동 시트") + ")에 성적이 저장되었습니다.";
+          statusEl.className = "msg ok";
+        } else {
+          statusEl.textContent = "⚠️ 시트 저장 확인: " + (res && res.message ? res.message : "응답 확인 필요");
+          statusEl.className = "msg err";
+        }
+      })
+      .withFailureHandler(function() {
+        fallbackPost(targetExec, payload, statusEl);
+      })
+      .saveSudokuResult(payload);
+    return;
+  }
+  fallbackPost(targetExec, payload, statusEl);
+}
+
+function fallbackPost(url, payload, statusEl) {
+  if (typeof fetch !== "function" || !url) return;
+  fetch(url, {
     method: "POST",
     mode: "no-cors",
     headers: { "Content-Type": "text/plain;charset=utf-8" },
     body: JSON.stringify(payload)
   }).then(function() {
-    statusEl.textContent = "✅ 구글 시트(" + (m && m[1] ? "연동된 내 시트" : "기본 시트") + ")로 성적 전송 완료!";
+    statusEl.textContent = "✅ 성적 전송 요청이 완료되었습니다.";
     statusEl.className = "msg ok";
   }).catch(function() {
     statusEl.textContent = "⚠️ 네트워크를 확인해 주세요.";
@@ -963,16 +766,15 @@ function openResultModal(titleText) {
 }
 
 function buildQrUrl() {
-  var base = (document.getElementById("qrBaseUrl").value || GITHUB_PAGES_URL).replace(/^\s+|\s+$/g, "");
+  var base = (document.getElementById("qrBaseUrl").value || DEFAULT_WEB_APP_URL).replace(/^\s+|\s+$/g, "");
   try {
     var u = new URL(base);
     u.searchParams.set("mode", "student");
     u.searchParams.set("lang", curLang);
-    u.searchParams.set("slot", String(curSlotIdx));
     u.searchParams.set("diff", curDiff);
-    if (curSlotIdx >= 5 || isCreatorUnlocked()) {
-      u.searchParams.set("topic", getSlotData(curLang, curSlotIdx).topic);
-      u.searchParams.set("words", getActiveWords().join(","));
+    if (curLang === "custom") {
+      u.searchParams.set("topic", getTopicLabel());
+      u.searchParams.set("words", getCustomInputWords().join(","));
     }
     var customExec = safeGet("sudoku_custom_exec_url");
     if (customExec && customExec.indexOf("http") === 0) {
@@ -985,7 +787,8 @@ function buildQrUrl() {
 }
 
 function renderQrModal() {
-  document.getElementById("qrBaseUrl").value = GITHUB_PAGES_URL;
+  var savedExec = safeGet("sudoku_custom_exec_url");
+  document.getElementById("qrBaseUrl").value = (savedExec && savedExec.indexOf("http") === 0) ? savedExec : DEFAULT_WEB_APP_URL;
   var shareUrl = buildQrUrl();
   document.getElementById("qrShareUrl").value = shareUrl;
   document.getElementById("qrTitle").textContent = "학생용 QR (" + getTopicLabel() + ")";
@@ -997,41 +800,11 @@ function renderQrModal() {
   document.getElementById("qrModal").className = "modal show";
 }
 
-function isTeacherGoogleVerified() {
-  var emailVal = (document.getElementById("teacherGoogleEmail").value || safeGet(TEACHER_AUTH_KEY) || "").replace(/^\s+|\s+$/g, "").toLowerCase();
-  return emailVal.indexOf("@") > 0 && emailVal.indexOf(".", emailVal.indexOf("@")) > 0;
-}
-
-function verifyTeacherGoogleId() {
-  var emailVal = (document.getElementById("teacherGoogleEmail").value || "").replace(/^\s+|\s+$/g, "").toLowerCase();
-  var stEl = document.getElementById("teacherAuthStatus");
-  if (!emailVal || emailVal.indexOf("@") <= 0 || emailVal.indexOf(".", emailVal.indexOf("@")) <= 0) {
-    stEl.textContent = "⚠️ 올바른 구글 아이디(이메일)를 입력해 주세요.";
-    stEl.className = "msg err";
-    return false;
-  }
-  safeSet(TEACHER_AUTH_KEY, emailVal);
-  stEl.textContent = "✅ 구글 아이디(" + emailVal + ") 인증 완료! 이제 이 시점 자료만 복사할 수 있습니다.";
-  stEl.className = "msg ok";
-  return true;
-}
-
 function exportPointInTimeSnapshot() {
-  var msgEl = document.getElementById("sheetCopyMsg");
-  if (!isTeacherGoogleVerified()) {
-    if (msgEl) {
-      msgEl.textContent = "⚠️ 먼저 위에서 구글 아이디(이메일)를 입력하고 [✓ 구글 아이디 인증]을 눌러주세요.";
-      msgEl.className = "msg err";
-    }
-    alert("타교사는 먼저 구글 아이디(이메일)를 인증해야 시트를 복사할 수 있습니다.");
-    return;
-  }
-
-  var verifiedEmail = (document.getElementById("teacherGoogleEmail").value || safeGet(TEACHER_AUTH_KEY) || "").toLowerCase();
   var nowStr = new Date().toLocaleString("ko-KR");
   var snapshotRows = [
-    ["인증구글아이디", "스냅샷시점", "언어", "세트번호", "주제/콘텐츠", "난이도", "단어목록", "학번/반번호", "이름", "소요시간", "오답수", "힌트수", "최종점수"],
-    [verifiedEmail, nowStr, curLang, (curSlotIdx + 1) + "번", getTopicLabel(), curDiff, getActiveWords().join("|"), "", "", "", 0, 0, 0]
+    ["스냅샷시점", "주제/콘텐츠", "난이도", "단어목록", "학번/반번호", "이름", "소요시간", "오답수", "힌트수", "최종점수"],
+    [nowStr, getTopicLabel(), curDiff, getActiveWords().join("|"), "", "", "", 0, 0, 0]
   ];
   var csv = "\uFEFF" + snapshotRows.map(function(r) {
     return r.map(function(cell) { return '"' + String(cell).replace(/"/g, '""') + '"'; }).join(",");
@@ -1047,11 +820,35 @@ function exportPointInTimeSnapshot() {
     document.body.removeChild(a);
   } catch (e) {}
 
+  var msgEl = document.getElementById("sheetCopyMsg");
   if (msgEl) {
-    msgEl.textContent = "✅ " + verifiedEmail + " 인증 확인! 이 시점(" + nowStr + ") 자료 스냅샷을 생성했고 시트 복사 창을 열었습니다.";
+    msgEl.textContent = "✅ 이 시점(" + nowStr + ") 기준 자료만 CSV로 생성했습니다. 시트 복사 창도 열립니다.";
     msgEl.className = "msg ok";
   }
   window.open(MASTER_SHEET_COPY_URL, "_blank");
+}
+
+function applyPresetWords(topic, arr) {
+  document.getElementById("customTopic").value = topic;
+  for (var i = 0; i < 9; i++) {
+    var inp = document.getElementById("cw_" + i);
+    if (inp) inp.value = arr[i] || "";
+  }
+  startNewGame();
+}
+
+function buildCustomGridInputs() {
+  var grid = document.getElementById("customWordsGrid");
+  if (!grid) return;
+  grid.innerHTML = "";
+  for (var i = 0; i < 9; i++) {
+    var inp = document.createElement("input");
+    inp.type = "text";
+    inp.id = "cw_" + i;
+    inp.placeholder = "단어 " + (i + 1);
+    inp.value = WORDS.custom[i] || "";
+    grid.appendChild(inp);
+  }
 }
 
 function applyQueryParams() {
@@ -1064,35 +861,27 @@ function applyQueryParams() {
     curDiff = d;
     document.getElementById("diffSelect").value = d;
   }
-  var langQ = q.get("lang");
-  if (langQ && FIXED_PRESETS[langQ]) {
-    curLang = langQ;
-  }
-  var slotQ = Number(q.get("slot"));
-  if (!isNaN(slotQ) && slotQ >= 0 && slotQ < 10) {
-    curSlotIdx = slotQ;
-  }
   var wParam = q.get("words");
   if (wParam) {
     var parts = decodeURIComponent(wParam).split(",");
     if (parts.length === 9) {
-      var store = loadUserSlots();
-      store[curLang + "_" + curSlotIdx] = {
-        topic: q.get("topic") ? decodeURIComponent(q.get("topic")) : ((curSlotIdx + 1) + "번 세트"),
-        words: parts
-      };
-      saveUserSlots(store);
+      curLang = "custom";
+      for (var i = 0; i < 9; i++) {
+        var inp = document.getElementById("cw_" + i);
+        if (inp) inp.value = parts[i] || WORDS.custom[i];
+      }
+      if (q.get("topic")) {
+        document.getElementById("customTopic").value = decodeURIComponent(q.get("topic"));
+      }
     }
+  } else if (q.get("lang") && WORDS[q.get("lang")]) {
+    curLang = q.get("lang");
   }
-  var scriptQ = q.get("script");
-  if (scriptQ && scriptQ.indexOf("http") === 0) {
-    safeSet("sudoku_custom_exec_url", decodeURIComponent(scriptQ));
-  }
-
   var langBtns = document.querySelectorAll(".lang-btn");
   for (var b = 0; b < langBtns.length; b++) {
     langBtns[b].className = (langBtns[b].getAttribute("data-lang") === curLang) ? "lang-btn active" : "lang-btn";
   }
+  document.getElementById("customBox").className = (curLang === "custom") ? "custom-box show" : "custom-box";
 }
 
 function startNewGame() {
@@ -1111,48 +900,16 @@ function startNewGame() {
   setMsg("새 게임이 시작되었습니다. 단어를 누르면 발음이 재생됩니다.", "ok");
 }
 
-function openSheetCopyModal() {
-  var savedEmail = safeGet(TEACHER_AUTH_KEY) || "";
-  document.getElementById("teacherGoogleEmail").value = savedEmail;
-  var stEl = document.getElementById("teacherAuthStatus");
-  if (savedEmail) {
-    stEl.textContent = "✅ 인증된 구글 아이디: " + savedEmail;
-    stEl.className = "msg ok";
-  } else {
-    stEl.textContent = "구글 아이디(이메일)를 입력하고 [✓ 구글 아이디 인증]을 눌러주세요.";
-    stEl.className = "msg err";
-  }
-  document.getElementById("mySheetUrlInput").value = safeGet("sudoku_custom_sheet_url") || "";
-  document.getElementById("myExecUrlInput").value = safeGet("sudoku_custom_exec_url") || "";
-  document.getElementById("sheetModal").className = "modal show";
-}
-
 function initApp() {
+  buildCustomGridInputs();
   applyQueryParams();
-  renderSlotControls();
   renderHist();
-
-  document.getElementById("btnCreatorUnlock").onclick = function() {
-    if (isCreatorUnlocked()) {
-      safeSet(CREATOR_UNLOCK_KEY, "false");
-      renderSlotControls();
-      setMsg("🔒 원작자 잠금이 다시 설정되었습니다.", "ok");
-      return;
-    }
-    var pw = prompt("원작자(신윤기) 전용 비밀번호를 입력하세요:");
-    if (pw === "syk1971" || pw === "admin_syk" || pw === "shinyungi") {
-      safeSet(CREATOR_UNLOCK_KEY, "true");
-      renderSlotControls();
-      setMsg("🔓 원작자 인증 완료: 1~5번 고정 세트를 편집할 수 있습니다.", "ok");
-    } else if (pw !== null) {
-      alert("비밀번호가 일치하지 않습니다. 타사용자는 6~10번 슬롯을 이용해 주세요.");
-    }
-  };
 
   document.getElementById("btnConfirmStu").onclick = function() {
     var sid = (document.getElementById("stuId").value || "").replace(/^\s+|\s+$/g, "");
     var sname = (document.getElementById("stuName").value || "").replace(/^\s+|\s+$/g, "");
     if (!sid || !sname) { alert("학번과 이름을 모두 입력해 주세요."); return; }
+    stuConfirmed = true;
     document.getElementById("btnConfirmStu").className = "confirm-btn ok";
     document.getElementById("playerSub").textContent = "도전자: " + sid + " " + sname + " (입력 완료)";
     renderHist();
@@ -1165,57 +922,44 @@ function initApp() {
       for (var j = 0; j < langBtns.length; j++) langBtns[j].className = "lang-btn";
       this.className = "lang-btn active";
       curLang = this.getAttribute("data-lang");
-      renderSlotControls();
+      document.getElementById("customBox").className = (curLang === "custom") ? "custom-box show" : "custom-box";
       startNewGame();
     };
   }
 
-  document.getElementById("btnSaveSlot").onclick = function() {
-    if (curSlotIdx < 5 && !isCreatorUnlocked()) {
-      alert("1~5번은 원작자(신윤기) 고정 세트입니다. 6~10번 슬롯을 선택해 편집해 주세요.");
-      return;
-    }
-    var newWords = [];
-    for (var w = 0; w < 9; w++) {
-      var val = (document.getElementById("sw_" + w).value || "").replace(/^\s+|\s+$/g, "");
-      if (!val) { alert((w + 1) + "번째 단어를 입력해 주세요."); return; }
-      newWords.push(val);
-    }
-    var newTopic = (document.getElementById("slotTopicInput").value || "").replace(/^\s+|\s+$/g, "") || ((curSlotIdx + 1) + "번 세트");
-    var store = loadUserSlots();
-    store[curLang + "_" + curSlotIdx] = { topic: newTopic, words: newWords };
-    saveUserSlots(store);
-    startNewGame();
-    setMsg("✓ [" + newTopic + "] 세트가 저장 및 적용되었습니다.", "ok");
-  };
-
-  document.getElementById("btnSlotQr").onclick = function() { renderQrModal(); };
+  document.getElementById("presetSolar").onclick = function() { applyPresetWords("태양계", ["태양","수성","금성","지구","화성","목성","토성","천왕성","해왕성"]); };
+  document.getElementById("presetScience").onclick = function() { applyPresetWords("기초 과학", ["원소","원자","유전","자석","현미경","실험","화산","광합성","식물"]); };
+  document.getElementById("presetHistory").onclick = function() { applyPresetWords("한국사", ["고조선","고구려","백제","신라","가야","통일신라","발해","고려","조선"]); };
+  document.getElementById("presetMath").onclick = function() { applyPresetWords("수학·경제", ["파이","삼각형","주사위","저울","화폐","돈","경제","사각형","원"]); };
+  document.getElementById("btnApplyCustom").onclick = function() { startNewGame(); };
+  document.getElementById("btnCustomQr").onclick = function() { renderQrModal(); };
   document.getElementById("btnOpenQr").onclick = function() { renderQrModal(); };
   document.getElementById("btnCloseQr").onclick = function() { document.getElementById("qrModal").className = "modal"; };
   document.getElementById("qrBaseUrl").oninput = function() { document.getElementById("qrShareUrl").value = buildQrUrl(); };
   document.getElementById("btnCopyQrUrl").onclick = function() {
     var u = document.getElementById("qrShareUrl").value;
-    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u);
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(u);
+    }
     setMsg("📋 학생용 접속 링크가 복사되었습니다.", "ok");
   };
   document.getElementById("btnOpenQrUrl").onclick = function() {
     window.open(document.getElementById("qrShareUrl").value, "_blank");
   };
 
-  document.getElementById("btnOpenSheetCopy").onclick = openSheetCopyModal;
-  document.getElementById("btnOpenSheetCopySide").onclick = openSheetCopyModal;
+  document.getElementById("btnOpenSheetCopy").onclick = function() {
+    document.getElementById("mySheetUrlInput").value = safeGet("sudoku_custom_sheet_url") || "";
+    document.getElementById("myExecUrlInput").value = safeGet("sudoku_custom_exec_url") || "";
+    document.getElementById("sheetModal").className = "modal show";
+  };
   document.getElementById("btnCloseSheet").onclick = function() { document.getElementById("sheetModal").className = "modal"; };
-  document.getElementById("btnVerifyTeacherEmail").onclick = verifyTeacherGoogleId;
+  document.getElementById("btnCopySnapshotSheet").onclick = exportPointInTimeSnapshot;
   document.getElementById("btnDoSnapshotNow").onclick = exportPointInTimeSnapshot;
   document.getElementById("btnSaveSheetConf").onclick = function() {
-    if (!isTeacherGoogleVerified()) {
-      alert("먼저 구글 아이디(이메일)를 입력하고 [✓ 구글 아이디 인증]을 눌러주세요.");
-      return;
-    }
     safeSet("sudoku_custom_sheet_url", (document.getElementById("mySheetUrlInput").value || "").replace(/^\s+|\s+$/g, ""));
     safeSet("sudoku_custom_exec_url", (document.getElementById("myExecUrlInput").value || "").replace(/^\s+|\s+$/g, ""));
     var mEl = document.getElementById("sheetCopyMsg");
-    mEl.textContent = "✅ 구글 아이디 인증 및 내 시트 연동 설정이 저장되었습니다.";
+    mEl.textContent = "✅ 내 시트 및 웹 앱 주소가 저장되었습니다.";
     mEl.className = "msg ok";
   };
   document.getElementById("btnGoSheet").onclick = function() {

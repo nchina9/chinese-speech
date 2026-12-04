@@ -2183,9 +2183,15 @@
 
     const tlMap = {
       "zh-CN": "zh-CN", "ko-KR": "ko", "en-US": "en", "ja-JP": "ja", "ar-SA": "ar",
-      "fr-FR": "fr", "de-DE": "de", "es-ES": "es", "ru-RU": "ru", "vi-VN": "vi", "mn-MN": "mn"
+      "fr-FR": "fr", "de-DE": "de", "es-ES": "es", "ru-RU": "ru", "vi-VN": "vi", "mn-MN": "ko"
     };
-    const tl = tlMap[_0xLang] || _0xLang.split('-')[0].toLowerCase();
+    let tl = tlMap[_0xLang] || _0xLang.split('-')[0].toLowerCase();
+    let fallbackLangCode = _0xLang;
+    if (_0xLang === 'mn-MN') {
+      speakText = _0xMongolianToKorean(speakText) || speakText;
+      tl = "ko";
+      fallbackLangCode = "ko-KR";
+    }
     const cacheKey = `${tl}__${speakText}`;
 
     if (_0xAudioDataCache[cacheKey]) {
@@ -2213,7 +2219,7 @@
         delete _0xW[cb];
         const el = _0xD.getElementById(cb);
         if (el) el.remove();
-        _0xPlayDirectUrlChain(speakText, tl, _0xLang, rate);
+        _0xPlayDirectUrlChain(speakText, tl, fallbackLangCode, rate);
       }
     }, 2500);
 
@@ -2231,10 +2237,10 @@
         _0xSharedAudio.src = dataUri;
         _0xSharedAudio.playbackRate = rate;
         _0xSharedAudio.play().catch(() => {
-          _0xPlayDirectUrlChain(speakText, tl, _0xLang, rate);
+          _0xPlayDirectUrlChain(speakText, tl, fallbackLangCode, rate);
         });
       } else {
-        _0xPlayDirectUrlChain(speakText, tl, _0xLang, rate);
+        _0xPlayDirectUrlChain(speakText, tl, fallbackLangCode, rate);
       }
     };
 
@@ -2245,7 +2251,7 @@
       delete _0xW[cb];
       const el = _0xD.getElementById(cb);
       if (el) el.remove();
-      _0xPlayDirectUrlChain(speakText, tl, _0xLang, rate);
+      _0xPlayDirectUrlChain(speakText, tl, fallbackLangCode, rate);
     };
 
     _0xD.body.appendChild(sc);

@@ -1920,7 +1920,9 @@
   let _0xRec = null;
   let _0xRecIdx = null;
   let _0xRecAbortedByMachine = false;
+  let _0xRecUserStopped = false;
   let _0xTrans = "";
+  let _0xInterimTrans = "";
   let _0xIsStudentMode = false;
   let _0xIsPersonalMode = false;
   let _0xDevAuthorized = false;
@@ -2495,6 +2497,27 @@
   }
 
   // 두 발음 문자열 간 음가 유사도(0.0 ~ 1.0) 계산 (몽골어 등 음성인식 우회 언어 정밀 채점용)
+  // 한글 음절을 초성·중성·종성 자모로 분해하여 발음 유사도 정밀 비교
+  function _0xDecomposeHangul(str) {
+    const L = ["ㄱ","ㄲ","ㄴ","ㄷ","ㄸ","ㄹ","ㅁ","ㅂ","ㅃ","ㅅ","ㅆ","ㅇ","ㅈ","ㅉ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    const V = ["ㅏ","ㅐ","ㅑ","ㅒ","ㅓ","ㅔ","ㅕ","ㅖ","ㅗ","ㅘ","ㅙ","ㅚ","ㅛ","ㅜ","ㅝ","ㅞ","ㅟ","ㅠ","ㅡ","ㅢ","ㅣ"];
+    const T = ["","ㄱ","ㄲ","ㄳ","ㄴ","ㄵ","ㄶ","ㄷ","ㄹ","ㄺ","ㄻ","ㄼ","ㄽ","ㄾ","ㄿ","ㅀ","ㅁ","ㅂ","ㅄ","ㅅ","ㅆ","ㅇ","ㅈ","ㅊ","ㅋ","ㅌ","ㅍ","ㅎ"];
+    // 유사 음가 정규화 (몽골어-한국어 발음 차이 보정: ㅅ/ㅆ/ㅈ/ㅊ, ㅂ/ㅍ/ㅁ, ㄹ/ㄴ, ㅓ/ㅗ/ㅜ 등)
+    const normMap = {"ㄲ":"ㄱ","ㅋ":"ㄱ","ㄸ":"ㄷ","ㅌ":"ㄷ","ㅃ":"ㅂ","ㅍ":"ㅂ","ㅆ":"ㅅ","ㅉ":"ㅈ","ㅊ":"ㅈ","ㅐ":"ㅔ","ㅒ":"ㅖ","ㅘ":"ㅏ","ㅙ":"ㅔ","ㅚ":"ㅔ","ㅝ":"ㅓ","ㅞ":"ㅔ","ㅟ":"ㅣ","ㅢ":"ㅣ"};
+    let out = "";
+    const clean = String(str || "").replace(/[^가-힣]/g, "");
+    for (let i = 0; i < clean.length; i++) {
+      const code = clean.charCodeAt(i) - 0xAC00;
+      if (code >= 0 && code <= 11171) {
+        const l = L[Math.floor(code / 588)];
+        const v = V[Math.floor((code % 588) / 28)];
+        const t = T[code % 28];
+        out += (normMap[l] || l) + (normMap[v] || v) + (t ? (normMap[t] || t) : "");
+      }
+    }
+    return out;
+  }
+
   function _0xPhoneticSim(a, b) {
     const s1 = String(a || "").replace(/\s+/g, "");
     const s2 = String(b || "").replace(/\s+/g, "");
@@ -2537,19 +2560,21 @@
     }
     if (lang === 'mn-MN') {
       const targetKor = _0xMongolianToKorean(tw);
+      const targetJamo = _0xDecomposeHangul(targetKor);
       const spokenKorFull = sWords.map(sw => /[가-힣]/.test(sw) ? sw : (/[а-яёөү]/i.test(sw) ? _0xMongolianToKorean(sw) : _0xToKoreanApprox(sw, 'de-DE'))).join("");
-      if (targetKor && spokenKorFull) {
-        if (spokenKorFull.includes(targetKor)) return { matched: true, exact: true };
-        const simFull = _0xPhoneticSim(targetKor, spokenKorFull);
-        let bestWordSim = simFull;
-        for (let k = 0; k < sWords.length; k++) {
-          const sw = sWords[k];
-          const swKor = /[가-힣]/.test(sw) ? sw : (/[а-яёөү]/i.test(sw) ? _0xMongolianToKorean(sw) : _0xToKoreanApprox(sw, 'de-DE'));
-          const wSim = _0xPhoneticSim(targetKor, swKor);
-          if (wSim > bestWordSim) bestWordSim = wSim;
+      const spokenJamoFull = _0xDecomposeHangul(spokenKorFull);
+      if (targetJamo && spokenJamoFull) {
+        if (spokenKorFull.includes(targetKor) || spokenJamoFull.includes(targetJamo)) return { matched: true, exact: true };
+        // 전체 발화 문자열에서 목표 단어 길이만큼 슬라이딩 윈도우로 최고 음가 유사도 탐색
+        let bestSim = _0xPhoneticSim(targetJamo, spokenJamoFull);
+        const wLen = targetJamo.length;
+        for (let pos = 0; pos <= Math.max(0, spokenJamoFull.length - Math.floor(wLen * 0.7)); pos++) {
+          const sub = spokenJamoFull.slice(pos, pos + wLen + 2);
+          const sSim = _0xPhoneticSim(targetJamo, sub);
+          if (sSim > bestSim) bestSim = sSim;
         }
-        if (bestWordSim >= 0.72) return { matched: true, exact: true };
-        if (bestWordSim >= 0.45) return { matched: true, exact: false };
+        if (bestSim >= 0.68) return { matched: true, exact: true };
+        if (bestSim >= 0.48) return { matched: true, exact: false };
       }
     }
     return { matched: false, exact: false };
@@ -3038,7 +3063,7 @@
       const choice = _0xD.getElementById('voiceInputLang').value;
       _0xInRec = new _0xSR();
       const rawInLang = (choice === 'target') ? _0xLang : choice;
-      _0xInRec.lang = (rawInLang === 'mn-MN') ? 'ru-RU' : rawInLang;
+      _0xInRec.lang = (rawInLang === 'mn-MN') ? 'ko-KR' : rawInLang;
       _0xInRec.continuous = false;
       _0xInRec.interimResults = true;
       btn.classList.add('recording');
@@ -3300,11 +3325,21 @@
     openHelp: function() { _0xD.getElementById('helpModal').style.display = 'flex'; },
     clHelp: function() { _0xD.getElementById('helpModal').style.display = 'none'; },
     rec: function(idx, targetText) {
-      if (_0xRecIdx === idx && _0xRec) { _0xRec.stop(); return; }
-      if (_0xRec) { _0xRec.abort(); _0xRec = null; _0xRecIdx = null; }
+      if (_0xRecIdx === idx && _0xRec) {
+        _0xRecUserStopped = true;
+        try { _0xRec.stop(); } catch (e) {}
+        return;
+      }
+      if (_0xRec) {
+        _0xRecUserStopped = true;
+        try { _0xRec.abort(); } catch (e) {}
+        _0xRec = null;
+        _0xRecIdx = null;
+      }
 
       _0xStopAllAudio();
       _0xRecAbortedByMachine = false;
+      _0xRecUserStopped = false;
 
       const su = _0xD.getElementById('teacherSheetUrl').value.trim();
       const hasValidSheet = (su && su.indexOf('http') === 0);
@@ -3341,8 +3376,9 @@
 
       _0xRecIdx = idx;
       _0xTrans = "";
+      _0xInterimTrans = "";
       _0xRec = new _0xSR();
-      _0xRec.lang = (_0xLang === 'mn-MN') ? 'ru-RU' : _0xLang;
+      _0xRec.lang = (_0xLang === 'mn-MN') ? 'ko-KR' : _0xLang;
       _0xRec.continuous = true;
       _0xRec.interimResults = true;
 
@@ -3363,29 +3399,56 @@
       _0xRec.onresult = (ev) => {
         if (_0xRecAbortedByMachine) {
           _0xTrans = "";
+          _0xInterimTrans = "";
           return;
         }
-        let interim = "";
-        _0xTrans = "";
+        let sessionFinal = "";
+        let sessionInterim = "";
         for (let i = 0; i < ev.results.length; ++i) {
-          if (ev.results[i].isFinal) _0xTrans += ev.results[i][0].transcript;
-          else interim += ev.results[i][0].transcript;
+          if (ev.results[i].isFinal) sessionFinal += ev.results[i][0].transcript + " ";
+          else sessionInterim += ev.results[i][0].transcript;
         }
-        const cur = _0xTrans + interim;
-        if (cur.trim()) spEl.innerHTML = `${_0xT('recognizedLbl')}: <strong>${cur}</strong>`;
+        _0xInterimTrans = (sessionFinal + sessionInterim).trim();
+        const displayCur = (_0xTrans + " " + _0xInterimTrans).trim();
+        if (displayCur) spEl.innerHTML = `${_0xT('recognizedLbl')}: <strong>${displayCur}</strong>`;
+      };
+
+      _0xRec.onerror = (ev) => {
+        if (ev && (ev.error === 'not-allowed' || ev.error === 'service-not-allowed')) {
+          _0xRecUserStopped = true;
+          alert("⚠️ 마이크 권한이 차단되어 있습니다. 브라우저 주소창 왼쪽 자물쇠/설정 아이콘에서 마이크를 '허용'으로 변경해 주세요.");
+        }
       };
 
       _0xRec.onend = () => {
-        const finalSp = _0xTrans.trim();
         const wasAbortedByMachine = _0xRecAbortedByMachine;
-        btn.className = 'btn-rec';
-        btn.innerHTML = _0xT('recStart');
-        _0xRec = null; _0xRecIdx = null; _0xRecAbortedByMachine = false;
-
         if (wasAbortedByMachine) {
+          btn.className = 'btn-rec';
+          btn.innerHTML = _0xT('recStart');
+          _0xRec = null; _0xRecIdx = null; _0xRecAbortedByMachine = false; _0xRecUserStopped = false;
           spEl.innerHTML = `<span style="color:#f87171; font-weight:bold;">${_0xT('machineBlockedErr')}</span>`;
           return;
         }
+
+        // final + interim 음성 인식 결과를 모두 누적 보존 (정지 버튼을 바로 눌러도 누락되지 않음)
+        if (_0xInterimTrans.trim()) {
+          _0xTrans = (_0xTrans + " " + _0xInterimTrans).trim();
+          _0xInterimTrans = "";
+        }
+
+        // 사용자가 [녹음 완료 및 채점]을 누르기 전에 브라우저가 무음으로 자동 종료하면 즉시 재연결
+        if (!_0xRecUserStopped && _0xRecIdx === idx && _0xRec) {
+          try {
+            _0xRec.start();
+            return;
+          } catch (e) {}
+        }
+
+        const finalSp = _0xTrans.trim();
+        btn.className = 'btn-rec';
+        btn.innerHTML = _0xT('recStart');
+        _0xRec = null; _0xRecIdx = null; _0xRecAbortedByMachine = false; _0xRecUserStopped = false;
+
         if (!finalSp) {
           spEl.innerHTML = `<span style="color:#f87171;">${_0xT('noSpeechErr')}</span>`;
           return;

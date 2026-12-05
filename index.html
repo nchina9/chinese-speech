@@ -1443,36 +1443,96 @@
     return s.replace(/[a-z]/g, "");
   }
 
-  // 몽골어 키릴 문자 -> 한국어 유사 발음 변환기
+  // 몽골어 키릴 문자 -> 한국어 유사 발음 변환기 (초성+중성 음절 결합 + 받침 처리)
   function _0xMongolianToKorean(w) {
     if (!w) return "";
-    const mnMap = {
-      "а":"아","б":"브","в":"브","г":"그","д":"드","е":"예","ё":"요","ж":"즈","з":"즈",
-      "и":"이","й":"이","к":"크","л":"을","м":"음","н":"은","о":"오","ө":"오","п":"프",
-      "р":"르","с":"스","т":"트","у":"우","ү":"우","ф":"프","х":"흐","ц":"츠","ч":"치",
-      "ш":"쉬","щ":"시","ъ":"","ы":"이","ь":"","э":"에","ю":"유","я":"야"
-    };
-    const mnSyl = {
-      "сайн":"사인","байна":"바이나","уу":"우","баяр":"바야르","лалаа":"랄라",
-      "ууч":"우치","лаарай":"라라이","зүгээр":"주게르","тийм":"팀","үү":"우",
-      "би":"비","чи":"치","та":"타","хэн":"헨","бэ":"베","юу":"유","хэд":"헤드",
+    const low = String(w).toLowerCase().trim();
+    const wordDict = {
+      "шалгалтандаа":"샬갈탄다","заавал":"자발","тэнцэнэ":"텐체네",
+      "бүх":"부흐","мөрөөдөл":"모로돌","чинь":"친","биелэх":"비엘레흐","болно":"볼노",
+      "эхнээсээ":"에흐네세","ялалт":"얄랄트","байгуулъя":"바이골야","амжилт":"암질트",
+      "бодсон":"보도손","ч":"치","таасан":"타산","бүгд":"부그드","зөв":"조브","байна":"바이나",
+      "зүйл":"주일","бүтэмжтэй":"부템지테이","амжилттай":"암질트타이",
+      "амжилтын":"암질틴","зам":"잠","үргэлж":"우르겔지","нээлттэй":"넬트테이",
+      "өөртөө":"오르토","итгээрэй":"이트게레이","чи":"치","чадна":"차드나",
+      "миний":"미니","нэрийг":"네리그","гэдэг":"게데그",
+      "таны":"타니","хэн":"헨","вэ":"베","бэ":"베",
+      "утасны":"오타스니","дугаар":"도가르","хэд":"헤드",
+      "энэ":"에네","жил":"질","хэдэн":"헤덴","настай":"나스타이",
       "нэг":"네그","хоёр":"호요르","гурав":"고랍","дөрөв":"도로브","тав":"타브",
       "зургаа":"조르가","долоо":"돌로","найм":"나임","ес":"요스","арав":"아랍",
-      "сайхан":"사이항","амт":"암트","тай":"타이","үнэ":"우네","хэдэн":"헤덴"
+      "зул":"줄","сарын":"사린","баярын":"바야린","мэнд":"멘드","хүргэе":"후르게예",
+      "өглөөний":"오글로니","баяртай":"바야르타이",
+      "баярлалаа":"바야를랄라","зүгээр":"주게르","уучлаарай":"우칠라라이","ээ":"에",
+      "үнэхээр":"우네헤르","гоё":"고요","сонирхолтой":"소니르홀토이",
+      "чамайг":"차마이그","санаж":"사나지","та":"타","мундаг":"문다그","юм":"윰","аа":"아",
+      "амархан":"아마르항","хэцүү":"헤추","гайхалтай":"가이할타이",
+      "одоо":"오도","цаг":"차그","болж":"볼지","долоон":"돌론","дөчин":"도친","таван":"타방","минут":"미누트",
+      "тийм":"팀","үү":"우","уу":"우","эндхийн":"엔드힌","байгаль":"바이갈","үзэсгэлэнтэй":"우제스겔렌테이",
+      "би":"비","чамд":"참드","хайртай":"하이르타이",
+      "боломж":"볼롬지","гарвал":"가르발","солонгост":"솔롱고스트","зочилж":"조칠지","ирээрэй":"이레레이",
+      "сэлж":"셀지","юунд":"윤드","дуртай":"두르타이","ирээдүйн":"이레뒤인","юу":"유",
+      "цагдаа":"차그다","болохыг":"볼로히그","хүсэж":"후세지",
+      "аль":"알","нь":"니","илүү":"일루","сайн":"사인",
+      "бол":"볼","танд":"탄드","өгөх":"오고흐","бэлэг":"벨레그",
+      "өнөөдөр":"오노도르","агаар":"아가르","сайхан":"사이항",
+      "биеийн":"비예인","байдал":"바이달","ямар":"야마르",
+      "бие":"비예","жаахан":"자항","өвдөөд":"오보도드",
+      "ариун":"아리운","цэврийн":"체브린","өрөө":"오로","хаана":"하나","байдаг":"바이다그",
+      "чигээрээ":"치게레","яваарай":"야바라이","үнэтэй":"우네테이",
+      "хямдруулаад":"햠드룰라드","өгөөч":"오고치","амттай":"암트타이"
     };
-    let low = String(w).toLowerCase();
-    let res = "";
-    let idx = 0;
-    const keys = Object.keys(mnSyl).sort((a, b) => b.length - a.length);
-    while (idx < low.length) {
-      let matched = null;
-      for (let k = 0; k < keys.length; k++) {
-        if (low.startsWith(keys[k], idx)) { matched = keys[k]; break; }
+    if (wordDict[low]) return wordDict[low];
+
+    // 사전에 없는 신규 몽골어 단어는 초성+모음 한글 음절 조합으로 변환
+    const consIdx = {"б":7,"в":7,"г":0,"д":3,"ж":12,"з":12,"к":15,"л":5,"м":6,"н":2,"п":17,"р":5,"с":9,"т":16,"ф":17,"х":18,"ц":14,"ч":14,"ш":9,"щ":9};
+    const vowIdx = {"аа":0,"а":0,"яа":2,"я":2,"ээ":5,"э":5,"е":6,"ий":20,"и":20,"ы":20,"й":20,"оо":8,"о":8,"өө":8,"ө":8,"ё":12,"уу":13,"у":13,"үү":13,"ү":13,"юу":17,"ю":17};
+    const codaIdx = {"г":1,"д":7,"л":8,"м":16,"н":4,"р":8,"с":19,"т":19,"х":27,"в":17};
+    const standCons = {"б":"브","в":"브","г":"그","д":"드","ж":"즈","з":"즈","к":"크","л":"을","м":"음","н":"은","п":"프","р":"르","с":"스","т":"트","ф":"프","х":"흐","ц":"츠","ч":"치","ш":"쉬","щ":"시"};
+
+    let out = "";
+    let i = 0;
+    while (i < low.length) {
+      const ch = low[i];
+      if (ch === "ъ" || ch === "ь") { i++; continue; }
+      const twoV = low.slice(i, i + 2);
+      if (vowIdx[twoV] !== undefined) {
+        out += String.fromCharCode(0xAC00 + (11 * 588) + (vowIdx[twoV] * 28));
+        i += 2; continue;
       }
-      if (matched) { res += mnSyl[matched]; idx += matched.length; }
-      else { res += mnMap[low[idx]] !== undefined ? mnMap[low[idx]] : low[idx]; idx++; }
+      if (vowIdx[ch] !== undefined) {
+        out += String.fromCharCode(0xAC00 + (11 * 588) + (vowIdx[ch] * 28));
+        i += 1; continue;
+      }
+      if (consIdx[ch] !== undefined) {
+        const nextTwoV = low.slice(i + 1, i + 3);
+        const nextOneV = low[i + 1];
+        let vCode = null;
+        let step = 1;
+        if (vowIdx[nextTwoV] !== undefined) { vCode = vowIdx[nextTwoV]; step = 3; }
+        else if (nextOneV && vowIdx[nextOneV] !== undefined) { vCode = vowIdx[nextOneV]; step = 2; }
+
+        if (vCode !== null) {
+          let cCode = 0;
+          const afterV = low[i + step];
+          const afterAfterV = low[i + step + 1];
+          if (afterV && codaIdx[afterV] !== undefined && (!afterAfterV || (vowIdx[afterAfterV] === undefined && afterAfterV !== "ь"))) {
+            cCode = codaIdx[afterV];
+            step += 1;
+          }
+          out += String.fromCharCode(0xAC00 + (consIdx[ch] * 588) + (vCode * 28) + cCode);
+          i += step;
+          continue;
+        } else {
+          out += standCons[ch] || ch;
+          i += 1;
+          continue;
+        }
+      }
+      out += ch;
+      i += 1;
     }
-    return res;
+    return out;
   }
 
   function _0xToKoreanApprox(word, lang) {
@@ -2434,6 +2494,25 @@
     }
   }
 
+  // 두 발음 문자열 간 음가 유사도(0.0 ~ 1.0) 계산 (몽골어 등 음성인식 우회 언어 정밀 채점용)
+  function _0xPhoneticSim(a, b) {
+    const s1 = String(a || "").replace(/\s+/g, "");
+    const s2 = String(b || "").replace(/\s+/g, "");
+    if (!s1 || !s2) return 0;
+    if (s1 === s2 || s2.includes(s1)) return 1.0;
+    const len1 = s1.length, len2 = s2.length;
+    const dp = Array.from({ length: len1 + 1 }, (_, i) => [i]);
+    for (let j = 0; j <= len2; j++) dp[0][j] = j;
+    for (let i = 1; i <= len1; i++) {
+      for (let j = 1; j <= len2; j++) {
+        const cost = s1[i - 1] === s2[j - 1] ? 0 : 1;
+        dp[i][j] = Math.min(dp[i - 1][j] + 1, dp[i][j - 1] + 1, dp[i - 1][j - 1] + cost);
+      }
+    }
+    const maxLen = Math.max(len1, len2);
+    return Math.max(0, 1 - dp[len1][len2] / maxLen);
+  }
+
   function _0xWordMatch(tw, sFull, sWords, lang) {
     if (sWords.includes(tw) || sFull.includes(tw)) return { matched: true, exact: true };
     if (lang === 'zh-CN') {
@@ -2454,6 +2533,23 @@
       const alts = hm[tw] || [];
       for (let i = 0; i < alts.length; i++) {
         if (sFull.includes(alts[i])) return { matched: true, exact: false };
+      }
+    }
+    if (lang === 'mn-MN') {
+      const targetKor = _0xMongolianToKorean(tw);
+      const spokenKorFull = sWords.map(sw => /[가-힣]/.test(sw) ? sw : (/[а-яёөү]/i.test(sw) ? _0xMongolianToKorean(sw) : _0xToKoreanApprox(sw, 'de-DE'))).join("");
+      if (targetKor && spokenKorFull) {
+        if (spokenKorFull.includes(targetKor)) return { matched: true, exact: true };
+        const simFull = _0xPhoneticSim(targetKor, spokenKorFull);
+        let bestWordSim = simFull;
+        for (let k = 0; k < sWords.length; k++) {
+          const sw = sWords[k];
+          const swKor = /[가-힣]/.test(sw) ? sw : (/[а-яёөү]/i.test(sw) ? _0xMongolianToKorean(sw) : _0xToKoreanApprox(sw, 'de-DE'));
+          const wSim = _0xPhoneticSim(targetKor, swKor);
+          if (wSim > bestWordSim) bestWordSim = wSim;
+        }
+        if (bestWordSim >= 0.72) return { matched: true, exact: true };
+        if (bestWordSim >= 0.45) return { matched: true, exact: false };
       }
     }
     return { matched: false, exact: false };
@@ -2941,7 +3037,8 @@
       if (_0xInRec) { _0xInRec.stop(); return; }
       const choice = _0xD.getElementById('voiceInputLang').value;
       _0xInRec = new _0xSR();
-      _0xInRec.lang = (choice === 'target') ? _0xLang : choice;
+      const rawInLang = (choice === 'target') ? _0xLang : choice;
+      _0xInRec.lang = (rawInLang === 'mn-MN') ? 'ru-RU' : rawInLang;
       _0xInRec.continuous = false;
       _0xInRec.interimResults = true;
       btn.classList.add('recording');
@@ -3245,7 +3342,7 @@
       _0xRecIdx = idx;
       _0xTrans = "";
       _0xRec = new _0xSR();
-      _0xRec.lang = _0xLang;
+      _0xRec.lang = (_0xLang === 'mn-MN') ? 'ru-RU' : _0xLang;
       _0xRec.continuous = true;
       _0xRec.interimResults = true;
 

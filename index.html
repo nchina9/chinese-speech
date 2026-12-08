@@ -1413,7 +1413,7 @@
     if (!roma) return "";
     let s = String(roma).toLowerCase().trim()
       .replace(/[ʻʼʿʾ'’`]/g, "")
-      .normalize("NFD").replace(/[̀-ͯ]/g, "");
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
     // 언어별 특수 철자 음가 정규화
     if (lang === 'fr-FR') {
@@ -1429,15 +1429,15 @@
     } else if (lang === 'vi-VN') {
       s = s.replace(/nh/g, "ny").replace(/ng/g, "ng").replace(/tr/g, "ch").replace(/gi/g, "z").replace(/kh/g, "k").replace(/ph/g, "f").replace(/th/g, "t").replace(/đ/g, "d");
     } else if (lang === 'ar-SA') {
-      // 아랍어 로마자 표기(nahnu nuhibbu assalam 등) 음가 정밀 매핑
       s = s.replace(/kh/g, "k").replace(/gh/g, "g").replace(/sh/g, "sh").replace(/th/g, "s").replace(/dh/g, "d")
-           .replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u").replace(/ou/g, "u").replace(/ai/g, "ai").replace(/ay/g, "ai");
+           .replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u").replace(/ou/g, "u").replace(/ai/g, "ai").replace(/ay/g, "ai")
+           .replace(/^al(?=s|t|d|n|r|z|sh)/g, "as").replace(/\bals/g, " ass").replace(/\baln/g, " ann").replace(/\balr/g, " arr").replace(/\balt/g, " att").replace(/\bald/g, " add");
     } else if (lang === 'ru-RU') {
       s = s.replace(/shch/g, "sh").replace(/zh/g, "j").replace(/kh/g, "h").replace(/ts/g, "ts").replace(/ch/g, "ch").replace(/sh/g, "sh")
            .replace(/ya/g, "ya").replace(/yu/g, "yu").replace(/yo/g, "yo").replace(/ye/g, "ye");
     }
 
-    // 음절 단위 치환 사전 (초성+중성 결합, 낱자모 분리 방지)
+    // 음절 단위 치환 사전 (초성+중성 결합 + 쌍자음/어말 받침 자연 결합)
     const multiRules = [
       [/kya/g,"캬"],[/kyu/g,"큐"],[/kyo/g,"쿄"],
       [/sha/g,"샤"],[/shu/g,"슈"],[/sho/g,"쇼"],[/shi/g,"시"],[/she/g,"셰"],
@@ -1470,9 +1470,7 @@
       [/la/g,"라"],[/li/g,"리"],[/lu/g,"루"],[/le/g,"레"],[/lo/g,"로"],
       [/ja/g,"자"],[/ji/g,"지"],[/ju/g,"주"],[/je/g,"제"],[/jo/g,"조"],
       [/qa/g,"카"],[/qi/g,"키"],[/qu/g,"쿠"],[/qe/g,"케"],[/qo/g,"코"],
-      // 모음 단독
       [/a/g,"아"],[/i/g,"이"],[/u/g,"우"],[/e/g,"에"],[/o/g,"오"],[/y/g,"이"],
-      // 어말/자음군 단독 자음 (은/을/음 대신 자연스러운 음절로 처리)
       [/sh/g,"쉬"],[/ch/g,"치"],[/th/g,"트"],[/ng/g,"응"],
       [/k/g,"크"],[/q/g,"크"],[/g/g,"그"],[/s/g,"스"],[/z/g,"즈"],
       [/t/g,"트"],[/d/g,"드"],[/n/g,"느"],[/h/g,"흐"],[/b/g,"브"],
@@ -1482,6 +1480,23 @@
     for (let i = 0; i < multiRules.length; i++) {
       s = s.replace(multiRules[i][0], multiRules[i][1]);
     }
+    // 쌍자음/어말 받침 정리 (예: 누히브부 -> 누힙부, 아스사람 -> 앗살람)
+    s = s.replace(/아스사/g, "앗사").replace(/사라므/g, "살람").replace(/히브부/g, "힙부")
+         .replace(/아르/g, "알").replace(/([가-힣])므(?=\s|$)/g, (m, prev) => {
+           const code = prev.charCodeAt(0) - 0xAC00;
+           if (code >= 0 && code <= 11171 && (code % 28) === 0) return String.fromCharCode(prev.charCodeAt(0) + 16);
+           return m;
+         })
+         .replace(/([가-힣])느(?=\s|$)/g, (m, prev) => {
+           const code = prev.charCodeAt(0) - 0xAC00;
+           if (code >= 0 && code <= 11171 && (code % 28) === 0) return String.fromCharCode(prev.charCodeAt(0) + 4);
+           return m;
+         })
+         .replace(/([가-힣])르(?=\s|$)/g, (m, prev) => {
+           const code = prev.charCodeAt(0) - 0xAC00;
+           if (code >= 0 && code <= 11171 && (code % 28) === 0) return String.fromCharCode(prev.charCodeAt(0) + 8);
+           return m;
+         });
     return s.replace(/\s+/g, " ").trim();
   }
 
@@ -2698,8 +2713,7 @@
         </div>
       `;
       box.appendChild(card);
-      const isPresetSet = _0xCurrentSetKey.startsWith('lock_') && !item.sub;
-      if (_0xLang === 'ja-JP' || (_0xLang === 'ar-SA' && (!item.sub || isPresetSet)) || (!item.sub && ['ru-RU','fr-FR','de-DE','es-ES','vi-VN'].includes(_0xLang))) {
+      if (['ja-JP','ar-SA','ru-RU','fr-FR','de-DE','es-ES','vi-VN'].includes(_0xLang)) {
         _0xEnsureCompleteForeignApprox(item.text.replace(/000/g, ""), _0xLang, idx);
       }
     });

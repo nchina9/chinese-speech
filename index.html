@@ -1409,13 +1409,91 @@
   // [전 외국어 공통] 로마자(Romanization / Transliteration) -> 자연스러운 한국어 음절 합성 엔진
   // 아랍어·러시아어·일본어·프랑스어·독일어·스페인어·베트남어·몽골어 모든 외국어 완벽 지원
   // =========================================================================
+  // 베트남어(vi-VN) 정통 한국어 유사발음 변환기 (북부/표준 발음 기준)
+  function _0xVietnameseToKorean(str) {
+    if (!str) return "";
+    const viWordDict = {
+      "từ":"뜨","giờ":"저","hãy":"하이","là":"라","bạn":"반","tốt":"똣","của":"꾸아","nhau":"냐우","nhé":"녜",
+      "thật":"탓","tuyệt":"뚜엣","vời":"버이","bây":"버이","mấy":"머이","bảy":"바이","bốn":"본","mươi":"므어이","lăm":"람","phút":"풋",
+      "sao":"사오","phong":"퐁","cảnh":"까인","ở":"어","đây":"더이","đẹp":"뎁","tôi":"또이","yêu":"이에우",
+      "có":"꼬","dịp":"집","đến":"덴","hàn":"한","quốc":"꾸옥","chơi":"쩌이","biết":"비엣","bơi":"버이",
+      "thích":"틱","gì":"지","ước":"으억","mơ":"머","tương":"뜨엉","lai":"라이","muốn":"무온","trở":"쩌","thành":"타인","cảnh":"까인","sát":"삿",
+      "cái":"까이","nào":"나오","hơn":"헌","đây":"더이","món":"몬","quà":"꾸아","tặng":"땅",
+      "hôm":"홈","nay":"나이","thời":"터이","tiết":"띠엣","sức":"슥","khỏe":"코에","thế":"테",
+      "thấy":"터이","hơi":"허이","mệt":"멧","nhà":"냐","vệ":"베","sinh":"신","đâu":"더우",
+      "đi":"디","thẳng":"탕","về":"베","phía":"피아","trước":"쯔억","này":"나이","bao":"바오","nhiêu":"니에우","tiền":"띠엔",
+      "xin":"신","giảm":"잠","giá":"자","cho":"쪼","ngon":"응온","quá":"꾸아",
+      "cảm":"깜","ơn":"언","không":"콩","lỗi":"로이","được":"드억","làm":"람","sẽ":"세","công":"꽁","may":"마이","mắn":"만","chúc":"쭉","cố":"꼬","lên":"렌",
+      "chào":"짜오","buổi":"부어이","sáng":"상","tạm":"땀","biệt":"비엣","một":"못","hai":"하이","ba":"바","năm":"남","sáu":"사우","tám":"땀","chín":"찐","mười":"므어이"
+    };
+    return String(str).split(/(\s+)/).map(tok => {
+      if (!tok.trim()) return tok;
+      const m = tok.match(/^([^a-zA-ZÀ-ỹ]*)([a-zA-ZÀ-ỹ]+)([^a-zA-ZÀ-ỹ]*)$/);
+      if (!m) return tok;
+      const pre = m[1], core = m[2], post = m[3];
+      const low = core.toLowerCase();
+      if (viWordDict[low]) return pre + viWordDict[low] + post;
+
+      // 성조 기호 제거 후 베트남어 철자->한글 음절 합성
+      let base = low.replace(/[àáạảã]/g,"a").replace(/[ằắặẳẵă]/g,"ă").replace(/[ầấậẩẫâ]/g,"â")
+                    .replace(/[èéẹẻẽ]/g,"e").replace(/[ềếệểễê]/g,"ê")
+                    .replace(/[ìíịỉĩ]/g,"i")
+                    .replace(/[òóọỏõ]/g,"o").replace(/[ồốộổỗô]/g,"ô").replace(/[ờớợởỡơ]/g,"ơ")
+                    .replace(/[ùúụủũ]/g,"u").replace(/[ừứựửữư]/g,"ư")
+                    .replace(/[ỳýỵỷỹ]/g,"y");
+
+      const initials = [
+        ["ngh", 11], ["ng", 11], ["nh", 2], ["ch", 12], ["tr", 12], ["th", 16], ["ph", 17], ["kh", 15], ["gh", 0], ["gi", 12], ["qu", 0],
+        ["b", 7], ["c", 15], ["d", 12], ["đ", 3], ["g", 0], ["h", 18], ["k", 15], ["l", 5], ["m", 6], ["n", 2], ["p", 17], ["r", 5], ["s", 9], ["t", 16], ["v", 7], ["x", 9]
+      ];
+      let iniIdx = 11; // ㅇ
+      let rest = base;
+      for (let i = 0; i < initials.length; i++) {
+        if (rest.startsWith(initials[i][0])) {
+          iniIdx = initials[i][1];
+          rest = rest.slice(initials[i][0].length);
+          break;
+        }
+      }
+      // qu- 처리
+      if (low.startsWith("qu")) rest = "w" + rest;
+
+      const finals = [
+        ["nh", 21], ["ng", 21], ["ch", 1], ["c", 1], ["m", 16], ["n", 4], ["p", 17], ["t", 19]
+      ];
+      let finIdx = 0;
+      for (let i = 0; i < finals.length; i++) {
+        if (rest.length > finals[i][0].length && rest.endsWith(finals[i][0])) {
+          finIdx = finals[i][1];
+          rest = rest.slice(0, -finals[i][0].length);
+          break;
+        }
+      }
+
+      const vowelMap = {
+        "a":0, "ă":0, "â":4, "e":5, "ê":5, "i":20, "y":20, "o":8, "ô":8, "ơ":4, "u":13, "ư":18,
+        "ai":0, "ay":0, "ây":4, "ao":0, "au":0, "âu":4, "eo":5, "êu":5,
+        "ia":20, "iê":6, "yê":6, "iu":20, "oa":9, "oă":9, "oe":10, "oi":8, "ôi":8, "ơi":4,
+        "ua":13, "uâ":14, "uê":15, "ui":13, "uô":14, "uơ":14, "ưa":18, "ươi":18, "ươu":18, "ưi":18, "ưu":18,
+        "wa":9, "wă":9, "wâ":14, "we":15, "wê":15, "wi":16, "wo":14
+      };
+      const vIdx = vowelMap[rest] !== undefined ? vowelMap[rest] : 0;
+      let syl = String.fromCharCode(0xAC00 + (iniIdx * 588) + (vIdx * 28) + finIdx);
+      if (rest === "ai" || rest === "ay" || rest === "ây" || rest === "oi" || rest === "ôi" || rest === "ơi" || rest === "ui" || rest === "ưi" || rest === "ươi") syl += "이";
+      else if (rest === "ao" || rest === "au" || rest === "âu" || rest === "eo" || rest === "êu" || rest === "iu" || rest === "ưu" || rest === "ươu") syl += "우";
+      else if (rest === "ia" || rest === "ua" || rest === "ưa") syl += "아";
+      return pre + syl + post;
+    }).join("");
+  }
+
   function _0xRomaToKoreanNatural(roma, lang) {
     if (!roma) return "";
+    if (lang === 'vi-VN') return _0xVietnameseToKorean(roma);
+
     let s = String(roma).toLowerCase().trim()
       .replace(/[ʻʼʿʾ'’`]/g, "")
       .normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 
-    // 언어별 특수 철자 음가 정규화
     if (lang === 'fr-FR') {
       s = s.replace(/eau/g, "o").replace(/au/g, "o").replace(/ou/g, "u").replace(/oi/g, "wa")
            .replace(/ch/g, "sh").replace(/gn/g, "ny").replace(/qu/g, "k").replace(/ph/g, "f")
@@ -1426,8 +1504,6 @@
     } else if (lang === 'es-ES') {
       s = s.replace(/ll/g, "y").replace(/qu/g, "k").replace(/gue/g, "ge").replace(/gui/g, "gi")
            .replace(/ce/g, "se").replace(/ci/g, "si").replace(/ge/g, "he").replace(/gi/g, "hi").replace(/j/g, "h").replace(/z/g, "s");
-    } else if (lang === 'vi-VN') {
-      s = s.replace(/nh/g, "ny").replace(/ng/g, "ng").replace(/tr/g, "ch").replace(/gi/g, "z").replace(/kh/g, "k").replace(/ph/g, "f").replace(/th/g, "t").replace(/đ/g, "d");
     } else if (lang === 'ar-SA') {
       s = s.replace(/kh/g, "k").replace(/gh/g, "g").replace(/sh/g, "sh").replace(/th/g, "s").replace(/dh/g, "d")
            .replace(/aa/g, "a").replace(/ee/g, "i").replace(/oo/g, "u").replace(/ou/g, "u").replace(/ai/g, "ai").replace(/ay/g, "ai")
@@ -1437,7 +1513,6 @@
            .replace(/ya/g, "ya").replace(/yu/g, "yu").replace(/yo/g, "yo").replace(/ye/g, "ye");
     }
 
-    // 음절 단위 치환 사전 (초성+중성 결합 + 쌍자음/어말 받침 자연 결합)
     const multiRules = [
       [/kya/g,"캬"],[/kyu/g,"큐"],[/kyo/g,"쿄"],
       [/sha/g,"샤"],[/shu/g,"슈"],[/sho/g,"쇼"],[/shi/g,"시"],[/she/g,"셰"],
@@ -1480,7 +1555,6 @@
     for (let i = 0; i < multiRules.length; i++) {
       s = s.replace(multiRules[i][0], multiRules[i][1]);
     }
-    // 쌍자음/어말 받침 정리 (예: 누히브부 -> 누힙부, 아스사람 -> 앗살람)
     s = s.replace(/아스사/g, "앗사").replace(/사라므/g, "살람").replace(/히브부/g, "힙부")
          .replace(/아르/g, "알").replace(/([가-힣])므(?=\s|$)/g, (m, prev) => {
            const code = prev.charCodeAt(0) - 0xAC00;
@@ -2645,18 +2719,31 @@
       }
       return;
     }
-    const slMap = { "ja-JP":"ja", "ar-SA":"ar", "ru-RU":"ru", "fr-FR":"fr", "de-DE":"de", "es-ES":"es", "vi-VN":"vi" };
+    // 라틴 문자 기반 언어(베트남어·프랑스어·독일어·스페인어)는 원문 자체를 정통 발음 엔진으로 직접 변환
+    if (['vi-VN', 'fr-FR', 'de-DE', 'es-ES'].includes(langCode)) {
+      const directKor = _0xRomaToKoreanNatural(sentence, langCode);
+      if (directKor) {
+        _0xForeignSentenceApproxCache[cacheKey] = directKor;
+        const subEl = _0xD.getElementById(`subText_${cardIndex}`);
+        if (subEl) {
+          subEl.style.display = 'block';
+          subEl.innerText = `🗣️ [한국어 유사발음] ${directKor}`;
+        }
+      }
+      return;
+    }
+    // 비라틴 문자(일본어·아랍어·러시아어)는 Google 공식 원문 음역(data[0][i][3])만 사용 (data[0][i][2]는 한국어 번역 로마자이므로 절대 사용 금지)
+    const slMap = { "ja-JP":"ja", "ar-SA":"ar", "ru-RU":"ru" };
     const sl = slMap[langCode];
     if (!sl) return;
     try {
-      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=ko&dt=t&dt=rm&q=${encodeURIComponent(sentence)}`;
+      const url = `https://translate.googleapis.com/translate_a/single?client=gtx&sl=${sl}&tl=en&dt=t&dt=rm&q=${encodeURIComponent(sentence)}`;
       const res = await fetch(url);
       const data = await res.json();
       let roma = "";
       if (data && data[0]) {
         for (let i = 0; i < data[0].length; i++) {
           if (data[0][i][3]) roma += data[0][i][3] + " ";
-          else if (data[0][i][2]) roma += data[0][i][2] + " ";
         }
       }
       const fullKor = _0xRomaToKoreanNatural(roma.trim(), langCode);
@@ -2713,8 +2800,10 @@
         </div>
       `;
       box.appendChild(card);
-      if (['ja-JP','ar-SA','ru-RU','fr-FR','de-DE','es-ES','vi-VN'].includes(_0xLang)) {
-        _0xEnsureCompleteForeignApprox(item.text.replace(/000/g, ""), _0xLang, idx);
+      if (_0xLang === 'ja-JP' || _0xLang === 'ar-SA' || !_0xCurrentSetKey.startsWith('lock_') || !item.sub) {
+        if (['ja-JP','ar-SA','ru-RU','fr-FR','de-DE','es-ES','vi-VN'].includes(_0xLang)) {
+          _0xEnsureCompleteForeignApprox(item.text.replace(/000/g, ""), _0xLang, idx);
+        }
       }
     });
   }
@@ -2888,7 +2977,7 @@
       if (data && data[0]) {
         for (let i = 0; i < data[0].length; i++) {
           if (data[0][i][0]) partTr += data[0][i][0];
-          if (data[0][i][2]) partRoma += data[0][i][2] + " ";
+          if (targetLang === 'zh-CN' && data[0][i][2]) partRoma += data[0][i][2] + " ";
           else if (data[0][i][3]) partRoma += data[0][i][3] + " ";
         }
       }
